@@ -36,6 +36,31 @@ describe("Kannada syllables", () => {
     ]);
   });
 
+  it("treats a three-consonant cluster and its final virama separately", () => {
+    const native = "ರ್ಕ್ಸ್";
+    const cluster = native.slice(0, -1);
+    expect(syllables(tokenize(native))).toEqual([
+      { native, shapes: [cluster, "್"], roman: "rks" },
+    ]);
+    expect(render(tokenize(native), new Set([cluster]))).toBe("rks");
+  });
+
+  it("matches the full consonant and vowel spelling tables", () => {
+    const rows = [
+      ["ಕ ಖ ಗ ಘ ಙ ಚ ಛ ಜ ಝ ಞ", "ka kha ga gha nga cha chha ja jha nya"],
+      ["ಟ ಠ ಡ ಢ ಣ ತ ಥ ದ ಧ ನ", "ta tha da dha na ta tha da dha na"],
+      ["ಪ ಫ ಬ ಭ ಮ ಯ ರ ಱ ಲ ಳ", "pa pha ba bha ma ya ra ra la la"],
+      ["ೞ ವ ಶ ಷ ಸ ಹ", "la va sha sha sa ha"],
+      ["ಅ ಆ ಇ ಈ ಉ ಊ ಋ ಎ ಏ ಐ ಒ ಓ ಔ", "a aa i ee u oo ru e e ai o o au"],
+    ];
+    for (const [text, roman] of rows) {
+      expect(render(tokenize(text), new Set())).toBe(roman);
+    }
+    const signs = [..."ಾಿೀುೂೃೆೇೈೊೋೌ"];
+    const spellings = signs.map((sign) => render(tokenize("ಕ" + sign), new Set()));
+    expect(spellings).toEqual("kaa ki kee ku koo kru ke ke kai ko ko kau".split(" "));
+  });
+
   it("normalizes split vowel signs before parsing", () => {
     const word = "ಸಂತೋಷ";
     const decomposed = word.normalize("NFD");

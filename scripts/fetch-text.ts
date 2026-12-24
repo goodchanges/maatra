@@ -29,7 +29,7 @@ async function fetchPage() {
         : Date.parse(retry ?? "") - Date.now();
       const ms = Number.isFinite(delay) ? Math.max(1000, delay) : 5000 * 2 ** attempt;
       await response.body?.cancel();
-      console.warn(`HTTP 429. Retrying in ${Math.ceil(ms / 1000)} seconds.`);
+      console.warn(`HTTP 429. Retrying in ${Math.ceil(ms / 1000)} s.`);
       await wait(ms);
       continue;
     }
@@ -53,8 +53,8 @@ function cleanText(html: string) {
     .replace(/[^\S\n]+/gu, " ")
     .replace(/ *\n */g, "\n")
     .replace(/\n{3,}/g, "\n\n")
-    // Short numbered print signatures (some starred) interrupt sentences.
-    .replace(/\n\n[0-9]{1,3}\*?\n\n/g, " ")
+    // Only these print signatures interrupt sentences in this edition.
+    .replace(/\n\n(?:1\*|3\*?)\n\n/g, " ")
     .trim()
     .normalize("NFC");
   if (pages.length !== 3 || !text.startsWith(title)) {
