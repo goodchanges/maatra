@@ -63,8 +63,17 @@ function cleanText(html: string) {
   return text + "\n";
 }
 
+function correctTranscription(text: string): string {
+  // A zero after a Kannada letter or mark can stand for anusvara. Keep digit runs intact.
+  const misplacedZero = /(?<=\p{Script=Kannada})(?<=[\p{L}\p{M}])\u0ce6(?![\u0ce6-\u0cef])/gu;
+  return text
+    .replace(misplacedZero, "\u0c82")
+    .replaceAll("\u0cbf\u0cbe", "\u0cc0")
+    .replaceAll("\u0cc6\u0cc7", "\u0cc7");
+}
+
 const { text: html, revid } = await fetchPage();
-const book = cleanText(html);
+const book = correctTranscription(cleanText(html));
 const directory = new URL("../content/source/", import.meta.url);
 await mkdir(directory, { recursive: true });
 await writeFile(new URL("koti-chennaya.txt", directory), book);

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { isReadable, render, tokenize, type Token } from "./akshara";
+import { isReadable, render, tokenize, toLatinDigits, type Token } from "./akshara";
 
 function syllables(tokens: Token[]) {
   return tokens.flatMap((t) => t.type === "syllable" ? [t.syllable] : []);
@@ -108,13 +108,17 @@ describe("Kannada syllables", () => {
     const tokens = tokenize(text);
     expect(tokens.every((token) => token.type === "other")).toBe(true);
     expect(original(tokens)).toBe(text);
-    expect(render(tokens, new Set())).toBe(text);
+    expect(render(tokens, new Set())).toBe(" !?\nabc 012 09 🙂\u200c\u200d\t");
     expect(tokenize("")).toEqual([]);
   });
 });
 
 describe("reading", () => {
   const tokens = tokenize("ಒಂದು ಊರಲ್ಲಿ ಒಬ್ಬ ರಾಜ ಇದ್ದ");
+
+  it("renders Kannada numerals beside a word in English letters", () => {
+    expect(render(tokenize("೧೯೦೪ರಲ್ಲಿ"), new Set())).toBe("1904ralli");
+  });
 
   it("starts in English letters and switches only readable syllables", () => {
     expect(render(tokens, new Set())).toBe("ondu ooralli obba raaja idda");
@@ -136,10 +140,18 @@ describe("Koti Chennaya", () => {
   const tokens = tokenize(text);
   const units = syllables(tokens);
 
+  it("shows no Kannada characters in the whole book with nothing learned", () => {
+    expect(render(tokens, new Set()).match(/[\u0c80-\u0cff]/gu)).toBeNull();
+  });
+
+  it("contains no digit zero immediately after a Kannada letter, sign or mark", () => {
+    expect(text.match(/(?=\p{Script=Kannada})[\p{L}\p{M}]\u0ce6/gu)).toBeNull();
+  });
+
   it("round-trips the whole book, including when fully learned", () => {
     expect(text.startsWith("ಕೋಟಿ ಚೆನ್ನಯ")).toBe(true);
     expect(original(tokens)).toBe(text.normalize("NFC"));
-    expect(render(tokens, new Set(units.flatMap((s) => s.shapes)))).toBe(text);
+    expect(render(tokens, new Set(units.flatMap((s) => s.shapes)))).toBe(toLatinDigits(text));
   });
 
   it("has an English spelling for every base, sign and mark in the book", () => {
@@ -155,11 +167,11 @@ describe("Koti Chennaya", () => {
     expect(units.filter((s) => !/^[a-z]+$/.test(s.roman))).toEqual([]);
   });
 
-  it("preserves only the two extra vowel signs outside valid syllables", () => {
+  it("leaves no extra vowel signs outside valid syllables", () => {
     const other = tokens.flatMap((t) => t.type === "other" ? [t.text] : []).join("");
-    expect(other.match(/[\u0c80-\u0ce5]/gu)).toEqual(["\u0cbe", "\u0cc7"]);
+    expect(other).not.toMatch(/[\u0c80-\u0ce5]/u);
     for (const pair of ["\u0cbf\u0cbe", "\u0cc6\u0cc7"]) {
-      expect(text).toContain(pair);
+      expect(text).not.toContain(pair);
     }
   });
 });

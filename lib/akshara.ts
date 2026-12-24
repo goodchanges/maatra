@@ -118,9 +118,13 @@ export function isReadable(s: Syllable, learned: ReadonlySet<string>): boolean {
   return s.shapes.every((shape) => learned.has(shape));
 }
 
+export function toLatinDigits(text: string): string {
+  return text.replace(/[\u0ce6-\u0cef]/gu, (digit) => String(digit.charCodeAt(0) - 0x0ce6));
+}
+
 export function render(tokens: Token[], learned: ReadonlySet<string>): string {
   return tokens.map((token) => {
-    if (token.type === "other") return token.text;
+    if (token.type === "other") return toLatinDigits(token.text);
     const { syllable } = token;
     return isReadable(syllable, learned) ? syllable.native : syllable.roman;
   }).join("");
