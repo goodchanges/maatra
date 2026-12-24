@@ -1,0 +1,116 @@
+.text {
+  margin: 0;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.word {
+  display: inline-grid;
+  grid-template-areas: "word";
+  justify-items: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+/* Invisible samples fix the line breaks at the larger of the two widths.
+   The ink inside that space can still move as individual widths change. */
+.word::before,
+.word::after,
+.ink {
+  grid-area: word;
+}
+
+.word::before,
+.word::after,
+.unit::before {
+  visibility: hidden;
+}
+
+.word::before { content: attr(data-before); }
+.word::after { content: attr(data-after); }
+
+.unit {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.unit::before {
+  content: attr(data-native);
+}
+
+.letter,
+.outgoing,
+.hint {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  top: 50%;
+}
+
+.letter {
+  /* Leave the button out of a stacking context so neighbouring glyphs
+     stay above its larger transparent hit area. */
+  translate: none;
+  left: min(0px, 50% - 22px);
+  top: calc(50% - 22px);
+  display: grid;
+  place-content: center;
+  width: max(100%, 44px);
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+/* Keep adjacent glyphs above the larger transparent tap areas. */
+.letter > span {
+  position: relative;
+  z-index: 1;
+  line-height: 1.1;
+}
+
+.letter:focus-visible { outline: none; }
+
+.letter:focus-visible > span {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.outgoing {
+  width: max-content;
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.outgoing::before { content: attr(data-roman); }
+.unit[data-fresh] { color: var(--red); }
+
+.hint {
+  z-index: 2;
+  top: 0;
+  padding: 0 .16em;
+  background: white;
+  color: var(--ink);
+  font: 400 .65em/1 var(--controls), sans-serif;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .outgoing { animation: disappear 700ms both; }
+  .unit[data-fresh] .letter > span { animation: appear 700ms both; }
+}
+
+@keyframes disappear {
+  0%, 10% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+
+@keyframes appear {
+  0%, 20% { opacity: 0; }
+  90%, 100% { opacity: 1; }
+}
