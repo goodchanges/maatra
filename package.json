@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "fetch-text": "node scripts/fetch-text.ts"
+    "fetch-text": "node scripts/fetch-text.ts",
+    "coverage": "node scripts/coverage.ts"
   },
   "dependencies": {
     "next": "^16.5.3",
