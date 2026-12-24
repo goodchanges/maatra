@@ -1,0 +1,68 @@
+{
+  "words": {
+    "Raja": "ರಾಜ",
+    "Jaya": "ಜಯ",
+    "nagara": "ನಗರ",
+    "Rama": "ರಾಮ",
+    "Maya": "ಮಾಯಾ",
+    "Vanaja": "ವನಜ",
+    "Giri": "ಗಿರಿ",
+    "Vijaya": "ವಿಜಯ"
+  },
+  "scenes": [
+    {
+      "shape": "ಜ",
+      "text": "Everyone in the valley knew {Ra|ja}. When {Ra|ja} laughed, people two streets away laughed too. This morning {Ra|ja} was not laughing."
+    },
+    {
+      "shape": "ಯ",
+      "text": "His sister {Ja|ya} found him by the well. \"What happened?\" asked {Ja|ya}. \"I can't find my way home,\" said {Ra|ja}. {Ja|ya} sighed. \"You live here.\""
+    },
+    {
+      "shape": "ರ",
+      "text": "In that valley, a town was called a {na|ga|ra}. Every {na|ga|ra} looked like the next {na|ga|ra}. \"Which one is mine?\" asked {Ra|ja}."
+    },
+    {
+      "shape": "ನ",
+      "text": "{Ja|ya} drew him a map. One {na|ga|ra} by the river. One {na|ga|ra} on the hill. One {na|ga|ra} with far too many goats."
+    },
+    {
+      "shape": "ಗ",
+      "text": "\"Mine has goats,\" said {Ra|ja}. So they walked from {na|ga|ra} to {na|ga|ra}, counting goats in every {na|ga|ra}."
+    },
+    {
+      "shape": "ಮ",
+      "text": "At the bridge they met {Ra|ma}, who sold tea. {Ra|ma} knew all about the goats. {Ra|ma} had lost them."
+    },
+    {
+      "shape": "ಾ",
+      "text": "Then {Ma|ya} came over the hill with every goat behind her. {Ra|ja} cheered. {Ra|ma} wept into the tea. {Ma|ya} asked about a reward."
+    },
+    {
+      "shape": "ವ",
+      "text": "Only {Va|na|ja}, who carried the post, could settle it. {Va|na|ja} knew every door in the valley. \"{Ra|ja},\" said {Va|na|ja}, \"this is your {na|ga|ra}. You are standing in it.\""
+    },
+    {
+      "shape": "ಿ",
+      "text": "{Gi|ri}, the oldest goat, had known all along. {Vi|ja|ya}, the youngest, walked {Ra|ja} to his own front door. {Gi|ri} ate the map."
+    }
+  ],
+  "places": [
+    {
+      "native": "ರಾಮನಗರ",
+      "english": "Ramanagara"
+    },
+    {
+      "native": "ಜಯನಗರ",
+      "english": "Jayanagara"
+    },
+    {
+      "native": "ರಾಜಾಜಿನಗರ",
+      "english": "Rajajinagara"
+    },
+    {
+      "native": "ವಿಜಯನಗರ",
+      "english": "Vijayanagara"
+    }
+  ]
+}
