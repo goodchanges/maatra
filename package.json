@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "fetch-text": "node scripts/fetch-text.ts",
-    "coverage": "node scripts/coverage.ts"
+    "coverage": "node scripts/coverage.ts",
+    "test:e2e": "npm run build && playwright test"
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -19,6 +20,7 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
