@@ -19,3 +19,18 @@ Maatra corrected eight places in Wikisource revision 236040 on 25 December 2026.
 - We changed ಕೆೇಮರ to ಕೇಮರ once, replacing U+0CC6 U+0CC7 with U+0CC7.
 
 The source file retains Kannada numerals such as ೧೯೦೪ and ೫೦೦. The reader displays them as 1904 and 500.
+
+# ಹಾವಿನ ಹಾಡು (The snake song)
+
+- **Author** Panje Mangesh Rao (1874–1937)
+- **Source** [ಪುಟ:ಕನ್ನಡದ ಬಾವುಟ.djvu/೧೩೯](https://kn.wikisource.org/wiki/ಪುಟ:ಕನ್ನಡದ_ಬಾವುಟ.djvu/೧೩೯), [revision 260721](https://kn.wikisource.org/w/index.php?oldid=260721), transcribed by Kannada Wikisource contributors
+- **Fetched** 25 December 2026 UTC
+- **Licence** [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)
+
+Maatra extracted the four verses under the heading `೨೨. ಹಾವಿನ ಹಾಡು`. We removed the markup and indentation and kept the original words, punctuation and line breaks.
+
+# Reader texts
+
+Run `npm run build:books` to rebuild both extracts in `content/books/`. The script fetches the pinned poem revision and takes the opening ten paragraphs (509 words) of the story from the local `koti-chennaya.txt`.
+
+A fluent Kannada reader has not yet checked either extract for Maatra.
