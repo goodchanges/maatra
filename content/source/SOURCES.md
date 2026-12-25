@@ -8,6 +8,8 @@
 
 Run `npm run fetch-text` with Node.js 22.18+ to refresh `koti-chennaya.txt` through the MediaWiki parse API. Check the revision, date and licence again when refreshing.
 
+The [sample page](../../public/sample-page.jpg) is printed page 1 of the 1924 edition. It comes from the [Kannada Wikisource scan](https://kn.wikisource.org/wiki/ಪುಟ:ಕೋಟಿ_ಚೆನ್ನಯ-ಪಂಜೆ_ಮಂಗೇಶರಾವ್.pdf/೧೦). Maatra sends this image to Document AI when a reader chooses **Try a page from 1924**.
+
 The plain text includes the title page, preface and story. The importer removes site navigation, edit controls, page markers and three standalone print signatures. It normalizes whitespace and Unicode (NFC).
 
 ## Changes to the transcription
