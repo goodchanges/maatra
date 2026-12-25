@@ -76,7 +76,10 @@ async function measure(page: Page) {
 
 for (const example of ["verse 2", "story page 1", "proof scene 9"]) {
   test(example + " holds each line and closes the gaps after the change", async ({ page }) => {
-    await page.clock.install();
+    // Freeze before navigation so even a slow font load cannot reveal the letters.
+    const now = Date.now();
+    await page.clock.install({ time: now });
+    await page.clock.pauseAt(now + 60_000);
     if (example === "proof scene 9") await openLastScene(page);
     else await openBook(page, example === "verse 2");
     await page.evaluate(() => document.fonts.ready);
