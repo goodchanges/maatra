@@ -9,20 +9,25 @@ import { newLetters } from "../../../lib/letters";
 import { coverage } from "../../../lib/order";
 import { makePages, syllables } from "../../../lib/pages";
 import { bookmark, type Progress } from "../../../lib/progress";
+import { examples, splitWords } from "../../../lib/words";
 import type { Book } from "../../catalog";
 import common from "../../page.module.css";
 import styles from "./reader.module.css";
 
-function NewLetters({ shapes, visible }: { shapes: string[]; visible: boolean }) {
+function NewLetters({ shapes, known, tokens }: {
+  shapes: string[]; known: ReadonlySet<string>; tokens: Token[];
+}) {
   if (!shapes.length) return null;
+  const visible = shapes.every((shape) => known.has(shape));
+  const words = examples(splitWords(tokens), shapes, new Set([...known, ...shapes]));
   return (
     <div className={styles.guide} style={{ visibility: visible ? "visible" : "hidden" }}>
       <p>New on this page</p>
       <ul>
-        {shapes.map((shape) => (
+        {shapes.map((shape, i) => (
           <li key={shape}>
             <span lang="kn">{/^\p{M}/u.test(shape) ? "◌" + shape : shape}</span>
-            {" "}{shapeSound(shape)}
+            <span>{shapeSound(shape)}, as in {words[i].roman}</span>
           </li>
         ))}
       </ul>
@@ -95,7 +100,7 @@ function BookPage({ book, pages, index, saved, move, focus }: PageProps) {
           <span>{label}</span>
         </header>
       }
-      footer={(known) => <NewLetters shapes={shapes} visible={shapes.every((s) => known.has(s))} />}
+      footer={(known) => <NewLetters shapes={shapes} known={known} tokens={pages[index]} />}
     />
   );
 }

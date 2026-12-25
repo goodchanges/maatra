@@ -5,7 +5,7 @@
 }
 
 .poem section { max-width: 640px; }
-.poem section > p { white-space: pre-line; line-height: 1.9; }
+.poem section > p { line-height: 1.9; }
 
 .top {
   display: flex;
@@ -29,7 +29,7 @@
 .top a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 
 .guide {
-  margin-top: clamp(28px, 5vh, 52px);
+  margin-top: clamp(22px, 4vh, 36px);
   font: 400 clamp(18px, 1.7vw, 21px)/1.35 var(--controls), sans-serif;
 }
 
@@ -37,10 +37,8 @@
 
 .guide ul {
   list-style: none;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 12px clamp(22px, 4vw, 48px);
+  display: grid;
+  gap: 4px;
   margin: 0;
   padding: 0;
 }
@@ -48,12 +46,13 @@
 .guide li {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  font-size: 1.1em;
+  gap: 12px;
+  overflow-wrap: anywhere;
 }
 
-.guide span {
-  font: 400 clamp(26px, 2.6vw, 32px)/1.5 var(--story), serif;
+.guide span[lang] {
+  min-width: 1.35em;
+  font: 400 clamp(26px, 2.6vw, 32px)/1.32 var(--story), serif;
   color: var(--red);
 }
 
@@ -70,6 +69,6 @@
   .story section > p { font-size: clamp(20px, 5.9vw, 24px); line-height: 1.65; }
   .poem section > p { font-size: clamp(19px, 5.8vw, 24px); line-height: 1.85; }
   .top { margin-bottom: 22px; }
-  .guide { margin-top: 26px; }
+  .guide { margin-top: 22px; }
   .reading section > p + div { margin-top: 28px; }
 }

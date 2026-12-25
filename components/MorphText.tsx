@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { isReadable, toLatinDigits, type Syllable, type Token } from "../lib/akshara";
+import { splitWords } from "../lib/words";
 import styles from "./MorphText.module.css";
 
 type Props = {
@@ -9,22 +10,6 @@ type Props = {
   learned: ReadonlySet<string>;
   introducing: string[];
 };
-
-// Keep punctuation with its word, including quotes before the first syllable.
-function words(tokens: Token[]) {
-  const result: (string | Syllable)[][] = [[]];
-  for (const token of tokens) {
-    if (token.type === "syllable") {
-      result.at(-1)!.push(token.syllable);
-    } else {
-      for (const part of toLatinDigits(token.text).split(/(\s+)/)) {
-        if (part && /\s/.test(part)) result.push([part], []);
-        else if (part) result.at(-1)!.push(part);
-      }
-    }
-  }
-  return result;
-}
 
 function Letter({ syllable, fresh, hinted, onHint }: {
   syllable: Syllable;
@@ -58,7 +43,44 @@ function Letter({ syllable, fresh, hinted, onHint }: {
   );
 }
 
+// Let the browser wrap the wider spellings once. Keep only the resulting
+// breaks, so each line can contract as the letters change and spaces stay even.
+function useLineBreaks(tokens: Token[]) {
+  const paragraph = useRef<HTMLParagraphElement>(null);
+  useLayoutEffect(() => {
+    const text = paragraph.current!;
+    const words = [...text.querySelectorAll<HTMLElement>("[data-before]")];
+    let previousWidth = 0;
+    let previousSize = "";
+    function measure() {
+      previousWidth = text.getBoundingClientRect().width;
+      previousSize = getComputedStyle(text).fontSize;
+      text.dataset.measuring = "";
+      const tops = words.map((word) => word.getBoundingClientRect().top);
+      for (let i = 1; i < words.length; i++) {
+        const br = words[i].previousElementSibling!;
+        br.toggleAttribute("data-break", tops[i] - tops[i - 1] > 1);
+      }
+      delete text.dataset.measuring;
+    }
+    measure();
+    const resize = new ResizeObserver(() => {
+      if (text.getBoundingClientRect().width !== previousWidth ||
+          getComputedStyle(text).fontSize !== previousSize) measure();
+    });
+    resize.observe(text);
+    resize.observe(text.querySelector("[data-em]")!);
+    document.fonts.addEventListener("loadingdone", measure);
+    return () => {
+      resize.disconnect();
+      document.fonts.removeEventListener("loadingdone", measure);
+    };
+  }, [tokens]);
+  return paragraph;
+}
+
 export default function MorphText({ tokens, learned, introducing }: Props) {
+  const paragraph = useLineBreaks(tokens);
   const [hint, setHint] = useState<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -77,29 +99,33 @@ export default function MorphText({ tokens, learned, introducing }: Props) {
   }
 
   return (
-    <p className={styles.text}>
-      {words(tokens).map((word, index) => {
-        if (word.every((part) => typeof part === "string")) return word.join("");
-        const spelling = (known: ReadonlySet<string>) => word.map((part) => {
-          if (typeof part === "string") return part;
+    <p ref={paragraph} className={styles.text}>
+      <span data-em="" aria-hidden className={styles.em} />
+      {splitWords(tokens).map(({ gap, parts }, index) => {
+        const spelling = (known: ReadonlySet<string>) => parts.map((part) => {
+          if (typeof part === "string") return toLatinDigits(part);
           return isReadable(part, known) ? part.native : part.roman;
         }).join("");
-
+        const hasLetters = parts.some((part) => typeof part !== "string");
         return (
-          <span key={index} className={styles.word} data-word=""
-            data-before={spelling(before)} data-after={spelling(after)}>
-            <span className={styles.ink}>
-              {word.map((part, i) => {
-                if (typeof part === "string") return part;
-                if (!isReadable(part, learned)) return part.roman;
-                const id = index + "-" + i;
-                return (
-                  <Letter key={id} syllable={part} fresh={!isReadable(part, before)}
-                    hinted={hint === id} onHint={() => showHint(id)} />
-                );
-              })}
+          <Fragment key={index}>
+            {gap}
+            {index > 0 && <br data-hard={gap.includes("\n") || undefined} />}
+            <span className={styles.word} data-word={hasLetters ? "" : undefined}
+              data-before={spelling(before)} data-after={spelling(after)}>
+              <span className={styles.ink}>
+                {parts.map((part, i) => {
+                  if (typeof part === "string") return toLatinDigits(part);
+                  if (!isReadable(part, learned)) return part.roman;
+                  const id = index + "-" + i;
+                  return (
+                    <Letter key={id} syllable={part} fresh={!isReadable(part, before)}
+                      hinted={hint === id} onHint={() => showHint(id)} />
+                  );
+                })}
+              </span>
             </span>
-          </span>
+          </Fragment>
         );
       })}
     </p>

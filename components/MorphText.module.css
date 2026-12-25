@@ -1,33 +1,42 @@
 .text {
   margin: 0;
+  white-space: nowrap;
   line-height: 1.75;
-  overflow-wrap: anywhere;
 }
 
+.em {
+  position: absolute;
+  visibility: hidden;
+  width: 1em;
+  height: 1em;
+}
+
+.text br:not([data-break], [data-hard]),
+.text[data-measuring] br:not([data-hard]) { display: none; }
+
 .word {
-  display: inline-grid;
-  grid-template-areas: "word";
-  justify-items: center;
+  display: inline-block;
   white-space: nowrap;
   vertical-align: baseline;
 }
 
-/* Invisible samples fix the line breaks at the larger of the two widths.
-   The ink inside that space can still move as individual widths change. */
-.word::before,
-.word::after,
-.ink {
-  grid-area: word;
+.text[data-measuring] { white-space: normal; }
+
+.text[data-measuring] .word {
+  display: inline-grid;
+  grid-template-areas: "word";
 }
 
 .word::before,
 .word::after,
-.unit::before {
-  visibility: hidden;
-}
+.ink { grid-area: word; }
 
-.word::before { content: attr(data-before); }
-.word::after { content: attr(data-after); }
+.word::before,
+.word::after,
+.unit::before { visibility: hidden; }
+
+.text[data-measuring] .word::before { content: attr(data-before); }
+.text[data-measuring] .word::after { content: attr(data-after); }
 
 .unit {
   display: inline-block;
