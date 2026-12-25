@@ -26,7 +26,7 @@ type VoiceCheck<Input> = {
   check: (input: Input, client: ReturnType<typeof retellingClient>, signal: AbortSignal) => Promise<Response>;
 };
 
-export function voiceRoute<Input>(route: VoiceCheck<Input>) {
+export function voiceRoute<Input extends { audio?: File }>(route: VoiceCheck<Input>) {
   // Approximate on Vercel. Each route in each running copy has its own
   // window. Only visitor and time are kept, never audio, text or answers.
   const checks: { visitor: string; at: number }[] = [];
@@ -52,16 +52,16 @@ export function voiceRoute<Input>(route: VoiceCheck<Input>) {
     const form = await request.formData().catch(() => null);
     if (!form || [...form.keys()].length !== route.fieldCount) return unavailable(400);
     const audio = form.get("audio");
-    let recording: File | undefined;
-    if (audio !== null) {
-      if (typeof audio === "string" || !audio.size) return unavailable(400);
+    if (typeof audio === "string") return unavailable(400);
+    const input = route.parse(form, audio ?? undefined);
+    if (input instanceof Response) return input;
+    if (audio) {
+      if (!audio.size) return unavailable(400);
       if (audio.size > route.maxAudioBytes) return unavailable(413);
       const format = await audioFormat(audio);
       if (!format) return unavailable(415);
-      recording = new File([audio], "recording." + format, { type: "audio/" + format });
+      input.audio = new File([audio], "story." + format, { type: "audio/" + format });
     }
-    const input = route.parse(form, recording);
-    if (input instanceof Response) return input;
     signal.throwIfAborted();
     const visitor = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
     if (!reserve(visitor)) return unavailable(429);

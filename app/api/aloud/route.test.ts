@@ -141,6 +141,13 @@ it("counts upload time against the 12 second deadline and cancels stalled speech
   expect(abortSignal.aborted).toBe(true);
 });
 
+it("checks the retelling part before examining an unsupported recording", async () => {
+  const retell = (await import("../retell/route")).POST;
+  const audio = new File([webm], "clip", { type: "video/webm" });
+  expect((await retell(request({ part: "missing", audio }))).status).toBe(400);
+  expect(fakeSarvam.transcribe).not.toHaveBeenCalled();
+});
+
 const visit = (id: number) => post(request(valid, { "x-forwarded-for": "192.0.2." + id }));
 
 it("allows 60 per visitor per hour with a separate budget for retelling", async () => {
