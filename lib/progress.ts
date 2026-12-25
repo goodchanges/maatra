@@ -61,9 +61,10 @@ export function createProgressStore(access: StorageAccess) {
     for (const listener of listeners) listener();
   }
 
-  function position(id: BookId, next: Position) {
+  function position(id: BookId, next: Position, shapes: string[] = []) {
     const progress = getSnapshot();
-    save({ ...progress, books: { ...progress.books, [id]: next } });
+    const learned = shapes.length ? [...new Set([...progress.learned, ...shapes])] : progress.learned;
+    save({ learned, books: { ...progress.books, [id]: next } });
   }
 
   return {
@@ -77,14 +78,20 @@ export function createProgressStore(access: StorageAccess) {
       const learned = [...new Set([...progress.learned, ...shapes])];
       if (learned.length > progress.learned.length) save({ ...progress, learned });
     },
-    open(id: BookId, index: number, count = Infinity) {
+    // The bookmark is useful even if the reader leaves before the change.
+    remember(id: BookId, index: number, count: number) {
+      const old = bookmark(getSnapshot(), id, count);
+      if (old?.current === index) return;
+      position(id, { current: index, seen: old?.seen ?? 0, finished: old?.finished ?? 0 });
+    },
+    open(id: BookId, index: number, count = Infinity, shapes: string[] = []) {
       const old = bookmark(getSnapshot(), id, count);
       if (old?.current === index && old.seen > index) return;
       position(id, {
         current: index,
         seen: Math.max(old?.seen ?? 0, index + 1),
         finished: old?.finished ?? 0,
-      });
+      }, shapes);
     },
     finish(id: BookId, index: number, count: number) {
       const old = bookmark(getSnapshot(), id, count);

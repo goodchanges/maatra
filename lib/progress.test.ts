@@ -15,6 +15,27 @@ function memory(initial: string | null = null) {
 }
 
 describe("shared reading progress", () => {
+  it("keeps the current page pending until its letters and visit can be saved together", () => {
+    const disk = memory();
+    const store = createProgressStore(() => disk);
+    store.remember(poem, 0, 4);
+    expect(store.getSnapshot().books[poem]).toEqual({ current: 0, seen: 0, finished: 0 });
+    store.open(poem, 0, 4, ["ಬ"]);
+    store.finish(poem, 0, 4);
+    store.remember(poem, 1, 4);
+
+    const restored = createProgressStore(() => disk);
+    expect(restored.getSnapshot().books[poem]).toEqual({ current: 1, seen: 1, finished: 1 });
+    expect(restored.getSnapshot().learned).toEqual(["ಬ"]);
+    disk.setItem.mockClear();
+    restored.open(poem, 1, 4, ["ಬ", "ಹ"]);
+    expect(disk.setItem).toHaveBeenCalledOnce();
+    expect(createProgressStore(() => disk).getSnapshot()).toEqual({
+      learned: ["ಬ", "ಹ"],
+      books: { [poem]: { current: 1, seen: 2, finished: 1 } },
+    });
+  });
+
   it("tracks seeing, learning and finishing separately across reloads", () => {
     const disk = memory();
     const store = createProgressStore(() => disk);

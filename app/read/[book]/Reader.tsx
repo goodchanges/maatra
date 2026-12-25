@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import ReadingStep from "../../../components/ReadingStep";
 import { progress, useProgress } from "../../../components/useProgress";
 import { shapeSound, tokenize, type Token } from "../../../lib/akshara";
@@ -66,7 +66,12 @@ function BookPage({ book, pages, index, saved, move, focus }: PageProps) {
   });
 
   useLayoutEffect(() => {
-    progress.open(book.id, index, pages.length);
+    if (shapes.length) progress.remember(book.id, index, pages.length);
+    else progress.open(book.id, index, pages.length);
+  }, [book.id, index, pages.length, shapes]);
+
+  const onLearn = useCallback((letters: string[]) => {
+    progress.open(book.id, index, pages.length, letters);
   }, [book.id, index, pages.length]);
 
   const label = `Page ${index + 1} of ${pages.length}`;
@@ -78,6 +83,7 @@ function BookPage({ book, pages, index, saved, move, focus }: PageProps) {
       tokens={pages[index]}
       learned={saved.learned}
       introducing={shapes}
+      onLearn={onLearn}
       next={() => {
         progress.finish(book.id, index, pages.length);
         move(index + 1);

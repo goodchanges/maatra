@@ -14,6 +14,7 @@ type Props = {
   tokens: Token[];
   learned: string[];
   introducing: string[];
+  onLearn?: (shapes: string[]) => void;
   next: () => void;
   back?: () => void;
   header?: ReactNode;
@@ -29,7 +30,8 @@ function runningChanges(section: HTMLElement | null) {
 // Mount a fresh step for each scene or book page. The proof can replay its
 // own sequence while the same changes also enter the reader's shared set.
 export default function ReadingStep({
-  scene, page, label, focus, tokens, learned, introducing, next, back, header, extraAction, footer,
+  scene, page, label, focus, tokens, learned, introducing, onLearn = progress.learn,
+  next, back, header, extraAction, footer,
 }: Props) {
   const section = useRef<HTMLElement>(null);
   const [revealed, setRevealed] = useState(introducing.length === 0);
@@ -49,17 +51,17 @@ export default function ReadingStep({
     if (!revealed || !introducing.length) return;
     const changes = runningChanges(section.current);
     if (!changes.length) {
-      progress.learn(introducing);
+      onLearn(introducing);
       return;
     }
 
     // Back may unmount this step before the incoming letters are visible.
     let active = true;
     Promise.allSettled(changes.map((change) => change.finished)).then(() => {
-      if (active) progress.learn(introducing);
+      if (active) onLearn(introducing);
     });
     return () => { active = false; };
-  }, [revealed, introducing]);
+  }, [revealed, introducing, onLearn]);
 
   const advance = useCallback(() => {
     if (!revealed) {
