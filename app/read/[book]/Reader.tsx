@@ -7,6 +7,7 @@ import ReadingStep from "../../../components/ReadingStep";
 import { progress, useProgress } from "../../../components/useProgress";
 import story from "../../../content/books/koti-chennaya-1.events.json";
 import { shapeSound, tokenize, type Token } from "../../../lib/akshara";
+import { aloudPage } from "../../../lib/aloud-page";
 import { newLetters } from "../../../lib/letters";
 import { coverage } from "../../../lib/order";
 import { makePages, syllables } from "../../../lib/pages";
@@ -47,10 +48,12 @@ function NewLetters({ shapes, known, tokens, playback }: {
   );
 }
 
-function End({ learned, nextStory }: { learned: string[]; nextStory?: string }) {
+function End({ id, learned, nextStory }: { id: Book["id"]; learned: string[]; nextStory?: string }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => { heading.current?.focus(); }, []);
-  const percent = nextStory && Math.round(100 * coverage(syllables(tokenize(nextStory)), new Set(learned)));
+  const known = new Set(learned);
+  const { canOpen } = aloudPage(id, known);
+  const percent = nextStory && Math.round(100 * coverage(syllables(tokenize(nextStory)), known));
   return (
     <section className={styles.end}>
       <h1 ref={heading} tabIndex={-1}>
@@ -58,8 +61,13 @@ function End({ learned, nextStory }: { learned: string[]; nextStory?: string }) 
       </h1>
       <p>You know {learned.length} letters.{nextStory && ` You can now read ${percent}% of Koti Chennaya.`}</p>
       <div className={common.actions}>
-        {nextStory && <Link className={common.primary} href="/read/koti-chennaya-1">Read Koti Chennaya</Link>}
-        <Link className={nextStory ? common.quiet : common.primary} href="/books">Books</Link>
+        {canOpen && <Link className={common.primary} href={`/read/${id}/aloud`}>
+          Read a page with no English letters
+        </Link>}
+        {nextStory && <Link className={canOpen ? common.quiet : common.primary} href="/read/koti-chennaya-1">
+          Read Koti Chennaya
+        </Link>}
+        <Link className={nextStory || canOpen ? common.quiet : common.primary} href="/books">Books</Link>
       </div>
     </section>
   );
@@ -153,7 +161,7 @@ function ReadingSession({ book, nextStory, saved }: ReaderProps & { saved: Progr
     return <Retell part={part} onComplete={complete}
       onContinue={() => leave(part.pages[1])} onPage={(page) => leave(page - 1)} />;
   }
-  if (index === pages.length) return <End learned={saved.learned} nextStory={nextStory} />;
+  if (index === pages.length) return <End id={book.id} learned={saved.learned} nextStory={nextStory} />;
   return (
     <BookPage key={index} book={book} pages={pages} index={index} saved={saved}
       move={move} focus={focus} />

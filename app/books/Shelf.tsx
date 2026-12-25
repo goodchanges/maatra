@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { progress, useProgress } from "../../components/useProgress";
 import { render, tokenize } from "../../lib/akshara";
+import { aloudPage } from "../../lib/aloud-page";
 import { coverage } from "../../lib/order";
 import { makePages, syllables } from "../../lib/pages";
 import { bookmark } from "../../lib/progress";
@@ -48,6 +49,7 @@ export default function Shelf({ books }: { books: Book[] }) {
           const pages = makePages(text, kind);
           const percent = Math.round(100 * coverage(syllables(pages.flat()), learned));
           const position = bookmark(saved, id, pages.length);
+          const finished = position?.finished === pages.length && !position.pendingPart;
           const resume = position && !(position.current === 0 && position.finished === pages.length);
           return (
             <li key={id}>
@@ -56,9 +58,14 @@ export default function Shelf({ books }: { books: Book[] }) {
                 <p>{description}</p>
                 {percent > 0 && <p className={styles.coverage}>You can already read {percent}% of it</p>}
               </div>
-              <Link className={common.primary} href={`/read/${id}`}>
-                {resume ? `Continue on page ${position.current + 1}` : "Read"}
-              </Link>
+              <div className={styles.links}>
+                <Link className={common.primary} href={`/read/${id}`}>
+                  {resume ? `Continue on page ${position.current + 1}` : "Read"}
+                </Link>
+                {finished && aloudPage(id, learned).canOpen && (
+                  <Link className={common.quiet} href={`/read/${id}/aloud`}>Read aloud</Link>
+                )}
+              </div>
             </li>
           );
         })}

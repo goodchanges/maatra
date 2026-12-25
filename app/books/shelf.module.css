@@ -38,6 +38,14 @@
 
 .shelf p { margin: 0; max-width: 44ch; }
 .shelf .coverage { margin-top: 10px; font-weight: 550; }
+.links {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
 .shelf li a { flex-shrink: 0; }
 
 .forget {
@@ -73,6 +81,7 @@
   .shelf li { flex-direction: column; align-items: flex-start; padding-block: 22px; }
   .shelf ul { margin-top: 18px; }
   .shelf h1 { margin-bottom: 10px; }
+  .links { flex-direction: row; flex-wrap: wrap; max-width: 100%; }
   .shelf li a { font-size: 19px; min-height: 46px; padding: 12px 22px 10px; }
 }
 
