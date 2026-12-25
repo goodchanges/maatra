@@ -96,6 +96,17 @@ it.each(rejected)("rejects %s before either model", async (_, fields, status) =>
   expect(fakeSarvam.decide).not.toHaveBeenCalled();
 });
 
+it("matches the browser host when Next normalizes loopback URLs to localhost", async () => {
+  const body = new FormData();
+  body.set("part", typed.part);
+  body.set("text", typed.text);
+  const local = (origin: string) => new Request("http://localhost:3184/api/retell", {
+    method: "POST", headers: { host: "127.0.0.1:3184", origin }, body,
+  });
+  expect((await post(local("http://localhost:3184"))).status).toBe(403);
+  expect((await post(local("http://127.0.0.1:3184"))).status).toBe(200);
+});
+
 it("rejects malformed forms, repeated fields and cross-site requests", async () => {
   const body = new FormData();
   body.append("part", "1");

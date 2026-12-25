@@ -32,7 +32,11 @@ async function audioFormat(audio: File) {
 }
 
 async function check(request: Request, abortSignal: AbortSignal) {
-  if (request.headers.get("origin") !== new URL(request.url).origin) return unavailable(403);
+  // Next normalizes loopback addresses to localhost in request.url. Use the
+  // original Host (including its port) to match the browser's exact origin.
+  const url = new URL(request.url);
+  const host = request.headers.get("host") ?? url.host;
+  if (request.headers.get("origin") !== url.protocol + "//" + host) return unavailable(403);
   const key = process.env.SARVAM_API_KEY?.trim();
   if (!key || process.env.RETELL === "off") return unavailable(503);
   // Allow room for multipart headers, then enforce the exact file limit below.
