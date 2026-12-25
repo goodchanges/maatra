@@ -15,7 +15,9 @@
     "test:e2e": "npm run build && playwright test",
     "check:sarvam": "node --env-file-if-exists=.env.local scripts/check-sarvam.ts",
     "preview:generate": "npm run build && node scripts/capture-preview.ts",
-    "build:books": "node scripts/build-books.ts"
+    "build:books": "node scripts/build-books.ts",
+    "build:sounds": "node --env-file-if-exists=.env.local scripts/build-sounds.ts",
+    "check:sounds": "node --env-file-if-exists=.env.local scripts/check-sounds.ts"
   },
   "dependencies": {
     "next": "^16.5.3",
