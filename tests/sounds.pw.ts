@@ -152,3 +152,38 @@ test("the shelf credits the voice and the story offers sound without autoplay", 
   await page.clock.fastForward(1100);
   expect(await played(page)).toEqual([]);
 });
+
+test("taps across the full width of a word stay in that word at 360 and 320", async ({ page }) => {
+  const files = soundPaths();
+  const items = await openVerse(page);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [360, 320]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.evaluate(() => new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    const boxes = await items.evaluateAll((words) => words.map((word) => {
+      const { left, right, top, bottom } = word.getBoundingClientRect();
+      const misses = [];
+      for (let y = Math.ceil(top); y < bottom; y++) {
+        for (let x = Math.ceil(left); x < right; x++) {
+          if (document.elementFromPoint(x, y)?.closest("button")?.closest("[data-word]") !== word) {
+            const hit = document.elementFromPoint(x, y);
+            misses.push({ x, y, left, right, top, bottom, hit: hit?.className,
+              rect: hit?.getBoundingClientRect().toJSON() });
+            break;
+          }
+        }
+      }
+      return { left, right, y: (top + bottom) / 2, misses };
+    }));
+    expect(boxes).toHaveLength(words.length);
+    for (const [i, box] of boxes.entries()) {
+      expect(box.misses, width + "px, word " + i).toEqual([]);
+      for (const x of [Math.ceil(box.left), Math.ceil(box.right) - 1]) {
+        const before = (await played(page)).length;
+        await page.touchscreen.tap(x, box.y);
+        expect((await played(page)).slice(before)).toEqual([files[i]]);
+      }
+    }
+  }
+});

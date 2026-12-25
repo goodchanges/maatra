@@ -137,5 +137,17 @@
 
 .hear:focus-visible { outline: 2px solid var(--ink); }
 .hear + .ink { pointer-events: none; }
-.hear + .ink .letter { pointer-events: auto; }
+/* Keep fractional line edges from sharing a hit-test pixel. */
+.word:has(.hear) { margin-block: .5px; }
+
+/* The word button covers the rest of the line box. A larger letter target
+   here would steal taps from adjacent words and lines. */
+.hear + .ink .letter {
+  pointer-events: auto;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hear + .ink .letter > span { pointer-events: none; }
 .word[data-playing] .hear { border-bottom: 2px solid var(--ink); }
