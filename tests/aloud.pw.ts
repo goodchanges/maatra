@@ -30,6 +30,7 @@ declare global {
       uploads: { book: string; line: string; size: number; type: string }[];
       signal?: AbortSignal | null;
       deny?: () => void;
+      allow?: () => void;
     };
   }
 }
@@ -344,6 +345,56 @@ for (const delay of [100, 400]) {
     }
   });
 }
+
+test("Enter follows the recording and result controls without taking focus back from a word or link", async ({ page }) => {
+  await seed(page, lines[poem].flatMap(shapes));
+  await page.goto(path(poem));
+  await current(page, 1);
+  const done = button(page, "Done");
+  await button(page, ready).focus();
+  for (const heard of [false, true]) {
+    await page.route("**/api/aloud", route => route.fulfill({ json: { heard: [heard] } }), { times: 1 });
+    await page.keyboard.press("Enter");
+    await expect(done).toBeFocused();
+    await page.waitForTimeout(200);
+    await page.clock.fastForward(500);
+    await page.keyboard.press("Enter");
+    await expect(button(page, heard ? next : "Try again")).toBeFocused();
+  }
+  await page.keyboard.press("Enter");
+  await current(page, 2);
+
+  // Hold permission and the check so a reader can move away during each wait.
+  await page.evaluate(() => {
+    const media = navigator.mediaDevices;
+    const getMedia = media.getUserMedia;
+    media.getUserMedia = async options => {
+      await new Promise<void>(resolve => { window.aloud.allow = resolve; });
+      return getMedia(options);
+    };
+  });
+  await button(page, ready).press("Enter");
+  await expect(button(page, "Waiting for microphone…")).toBeDisabled();
+  const books = link(page, "Books");
+  await books.focus();
+  await page.evaluate(() => window.aloud.allow!());
+  await expect(done).toBeVisible();
+  await expect(books).toBeFocused();
+  const gate = Promise.withResolvers<void>();
+  await page.route("**/api/aloud", async route => {
+    await gate.promise;
+    await route.fulfill({ json: { heard: [true, false] } });
+  }, { times: 1 });
+  await page.waitForTimeout(200);
+  await page.clock.fastForward(500);
+  await done.press("Enter");
+  await expect(controls(page)).toContainText("Listening…");
+  const word = line(page, 2).locator("[data-word]").last();
+  await word.focus();
+  gate.resolve();
+  await expect(button(page, "Try again")).toBeVisible();
+  await expect(word).toBeFocused();
+});
 
 test("a double tap cannot skip a line or open the microphone", async ({ page }) => {
   await seed(page, lines[poem].flatMap(shapes), { [poem]: { current: 0, seen: 4, finished: 4 } });

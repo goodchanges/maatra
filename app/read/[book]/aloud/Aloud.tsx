@@ -51,10 +51,21 @@ function Lines({ book, lines, onFinish }: {
   const { status, checked } = voice;
   const acceptAfter = useRef(0);
   const current = useRef<HTMLParagraphElement>(null);
+  const buttons = useRef<HTMLDivElement>(null);
+  const followControl = useRef(false);
   useLayoutEffect(() => {
     acceptAfter.current = performance.now() + 500;
     if (index > 0) current.current?.focus();
   }, [index]);
+
+  // The focused button can disappear while permission or the response is pending.
+  // Follow it only if focus fell back to the body and the reader hasn't moved on.
+  useLayoutEffect(() => {
+    if (status === "ready" || status === "waiting" || status === "checking") return;
+    if (followControl.current && document.activeElement === document.body) {
+      buttons.current?.querySelector("button")?.focus();
+    }
+  }, [status]);
 
   function next() {
     voice.reset();
@@ -70,7 +81,9 @@ function Lines({ book, lines, onFinish }: {
   const count = lit[index].filter(Boolean).length;
   const total = lit[index].length;
   return (
-    <section className={styles.page}>
+    <section className={styles.page} onFocus={(event) => {
+      followControl.current = buttons.current?.contains(event.target) ?? false;
+    }}>
       <header className={reader.top}>
         <div>
           <Link href="/books">Books</Link>
@@ -108,7 +121,7 @@ function Lines({ book, lines, onFinish }: {
           </span> : messages[status]}
           <span className={styles.sr}>{count} of {total} {total === 1 ? "word" : "words"} heard</span>
         </div>
-        <div className={styles.buttons}>
+        <div ref={buttons} className={styles.buttons}>
           {recording && <button className={common.primary} onClick={voice.stop}>Done</button>}
           {(status === "ready" || waiting || retry) && (
             <button className={status === "failed" ? common.quiet : common.primary}
