@@ -1,0 +1,41 @@
+.page {
+  width: 100%;
+  max-width: 740px;
+  margin-inline: auto;
+}
+
+.page h1 {
+  font-size: 1.15em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.intro, .message, .note {
+  margin: 18px 0 0;
+  font: 400 clamp(19px, 1.9vw, 23px)/1.45 var(--controls), sans-serif;
+  text-wrap: pretty;
+}
+
+.intro { max-width: 46ch; }
+
+.text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: clamp(28px, 5vh, 42px) 0 0;
+  line-height: 1.65;
+}
+
+.page button:disabled { cursor: wait; opacity: .65; }
+.message:empty { margin: 0; }
+.note {
+  margin-top: 24px;
+  max-width: 62ch;
+  color: #494d78;
+  font-size: clamp(16px, 1.5vw, 18px);
+}
+
+@media (max-width: 600px) {
+  .text { font-size: clamp(20px, 5.9vw, 24px); }
+  .page h1 { font-size: 27px; }
+  .intro { margin-top: 14px; }
+}
