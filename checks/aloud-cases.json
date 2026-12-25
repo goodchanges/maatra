@@ -1,0 +1,1162 @@
+[
+  {
+    "book": "haavina-haadu",
+    "line": 1,
+    "how": "fluent",
+    "voice": "chaitra_kn_narration",
+    "said": "ನಾಗರಹಾವೆ",
+    "heard": "ನಾಗರಹಾವೇ",
+    "words": [
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 1,
+    "how": "fluent",
+    "voice": "chetan_kn_conversation",
+    "said": "ನಾಗರಹಾವೆ",
+    "heard": "ನಾಗರಹಾವೆ",
+    "words": [
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 1,
+    "how": "slow, noisy",
+    "voice": "chetan_kn_conversation",
+    "said": "ನಾಗರಹಾವೆ",
+    "heard": "ನಾಗರ ಹಾವೇ.",
+    "words": [
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 1,
+    "how": "word by word",
+    "voice": "chaitra_kn_narration",
+    "said": "ನಾಗರಹಾವೆ",
+    "heard": "ನಾಗರಹಾವೇ",
+    "words": [
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 1,
+    "how": "word by word",
+    "voice": "chetan_kn_conversation",
+    "said": "ನಾಗರಹಾವೆ",
+    "heard": "ನಾಗರ ಹಾವೆ.",
+    "words": [
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 1,
+    "how": "word by word, one wrong word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಬಾಗಿಲ",
+    "heard": "ಬಾಗಿಲ",
+    "words": [
+      false
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 1,
+    "how": "word by word, one wrong word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಬಾಗಿಲ",
+    "heard": "ಬಾಗಿಲ",
+    "words": [
+      false
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 1,
+    "how": "wrong, noisy",
+    "voice": "chaitra_kn_narration",
+    "said": "ಬಾಗಿಲ",
+    "heard": "ಬಾಗಿಲ",
+    "words": [
+      false
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 2,
+    "how": "corrects",
+    "voice": "chaitra_kn_narration",
+    "said": "ಲಾಲಿಸು ನಾಗಾ ರಾಗಾ",
+    "heard": "ಲಾಲಿಸು ನಾಗ ರಾಗ",
+    "words": [
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 2,
+    "how": "corrects",
+    "voice": "chetan_kn_conversation",
+    "said": "ಲಾಲಿಸು ನಾಗಾ ರಾಗಾ",
+    "heard": "ಲಾಲಿಸು, ನಾಗ, ರಾಗ.",
+    "words": [
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 2,
+    "how": "fluent",
+    "voice": "chaitra_kn_narration",
+    "said": "ಲಾಲಿಸು ರಾಗಾ",
+    "heard": "ಲಾಲಿಸು ರಾಗ",
+    "words": [
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 2,
+    "how": "slow, noisy",
+    "voice": "chetan_kn_conversation",
+    "said": "ಲಾಲಿಸು ರಾಗಾ",
+    "heard": "ಲಾಲಿಸು ರಾಗ",
+    "words": [
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 2,
+    "how": "word by word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಲಾಲಿಸು ರಾಗಾ",
+    "heard": "ಲಾಲಿಸು ರಾಗ",
+    "words": [
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 2,
+    "how": "word by word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಲಾಲಿಸು ರಾಗಾ",
+    "heard": "ಲಾಲಿಸು. ರಾಗ.",
+    "words": [
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 2,
+    "how": "word by word, one wrong word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಲಾಲಿಸು ನಾಗಾ",
+    "heard": "ಲಾಲಿಸು ನಾಗಾ",
+    "words": [
+      true,
+      false
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 2,
+    "how": "word by word, one wrong word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಲಾಲಿಸು ನಾಗಾ",
+    "heard": "ಲಾಲಿಸು, ನಾಗ.",
+    "words": [
+      true,
+      false
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 2,
+    "how": "wrong, noisy",
+    "voice": "chaitra_kn_narration",
+    "said": "ಲಾಲಿಸು ನಾಗಾ",
+    "heard": "ಲಾಲಿಸು ನಾಗ",
+    "words": [
+      true,
+      false
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 3,
+    "how": "fluent",
+    "voice": "chaitra_kn_narration",
+    "said": "ತಲೆಯಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನಾ",
+    "heard": "ತಲೆಯಲ್ಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನಾ",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 3,
+    "how": "fluent",
+    "voice": "chetan_kn_conversation",
+    "said": "ತಲೆಯಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನಾ",
+    "heard": "ತಲೆಯಲ್ಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನ",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 3,
+    "how": "repeats",
+    "voice": "chaitra_kn_narration",
+    "said": "ತಲೆಯಲಿ ತಲೆಯಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನಾ",
+    "heard": "ತಲೆಯಲ್ಲಿ ತಲೆಯಲ್ಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನ",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 3,
+    "how": "repeats",
+    "voice": "chetan_kn_conversation",
+    "said": "ತಲೆಯಲಿ ತಲೆಯಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನಾ",
+    "heard": "ತಲೆಯಲ್ಲಿ, ತಲೆಯಲ್ಲಿ ರನ್ನವಿಹ, ನಿಜವನ್ನ.",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 3,
+    "how": "slow, noisy",
+    "voice": "chetan_kn_conversation",
+    "said": "ತಲೆಯಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನಾ",
+    "heard": "ತಲೆಯಲ್ಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನ",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 3,
+    "how": "word by word",
+    "voice": "chaitra_kn_narration",
+    "said": "ತಲೆಯಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನಾ",
+    "heard": "ತಲೆಯಲ್ಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನ",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 3,
+    "how": "word by word",
+    "voice": "chetan_kn_conversation",
+    "said": "ತಲೆಯಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನಾ",
+    "heard": "ತಲೆಯಲ್ಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನ",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 3,
+    "how": "word by word, one wrong word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಮನದಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನಾ",
+    "heard": "ಮನದಲ್ಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನ",
+    "words": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 3,
+    "how": "word by word, one wrong word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಮನದಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನಾ",
+    "heard": "ಮನದಲ್ಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನ",
+    "words": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 3,
+    "how": "wrong, noisy",
+    "voice": "chaitra_kn_narration",
+    "said": "ಮನದಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನಾ",
+    "heard": "ಮನದಲ್ಲಿ ರನ್ನವಿಹ ನಿಜವನ್ನ",
+    "words": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 4,
+    "how": "fluent",
+    "voice": "chaitra_kn_narration",
+    "said": "ಎರಗುವೆ ನಿನಗೆ",
+    "heard": "ಎರಗುವೆ ನಿನಗೆ",
+    "words": [
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 4,
+    "how": "fluent",
+    "voice": "chetan_kn_conversation",
+    "said": "ಎರಗುವೆ ನಿನಗೆ",
+    "heard": "ಎರಗುವೆ ನಿನಗೆ?",
+    "words": [
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 4,
+    "how": "slow, noisy",
+    "voice": "chetan_kn_conversation",
+    "said": "ಎರಗುವೆ ನಿನಗೆ",
+    "heard": "ಎರಗುವೆ ನಿನಗೆ.",
+    "words": [
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 4,
+    "how": "word by word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಎರಗುವೆ ನಿನಗೆ",
+    "heard": "ಎರಗುವೆ ನಿನಗೆ",
+    "words": [
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 4,
+    "how": "word by word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಎರಗುವೆ ನಿನಗೆ",
+    "heard": "ಎರಗುವೆ ನಿನಗೆ",
+    "words": [
+      true,
+      true
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 4,
+    "how": "word by word, one wrong word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಎರಗುವೆ ಅವನಿಗೆ",
+    "heard": "ಎರಗುವೆ ಅವನಿಗೆ",
+    "words": [
+      true,
+      false
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 4,
+    "how": "word by word, one wrong word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಎರಗುವೆ ಅವನಿಗೆ",
+    "heard": "ಎರಗುವೆ ಅವನಿಗೆ",
+    "words": [
+      true,
+      false
+    ]
+  },
+  {
+    "book": "haavina-haadu",
+    "line": 4,
+    "how": "wrong, noisy",
+    "voice": "chaitra_kn_narration",
+    "said": "ಎರಗುವೆ ಅವನಿಗೆ",
+    "heard": "ಎರಗುವೆ ಅವನಿಗೆ",
+    "words": [
+      true,
+      false
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "corrects",
+    "voice": "chaitra_kn_narration",
+    "said": "ಹಿಂದೆ ನನ್ನ ಮನೆಯ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ಮನೆಯ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "corrects",
+    "voice": "chetan_kn_conversation",
+    "said": "ಹಿಂದೆ ನನ್ನ ಮನೆಯ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ಮನೆಯ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "fluent",
+    "voice": "chaitra_kn_narration",
+    "said": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "fluent",
+    "voice": "chetan_kn_conversation",
+    "said": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "repeats",
+    "voice": "chaitra_kn_narration",
+    "said": "ಹಿಂದೆ ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "repeats",
+    "voice": "chetan_kn_conversation",
+    "said": "ಹಿಂದೆ ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "skips a word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "skips a word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "slow, noisy",
+    "voice": "chetan_kn_conversation",
+    "said": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "stops halfway",
+    "voice": "chaitra_kn_narration",
+    "said": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ",
+    "words": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "stops halfway",
+    "voice": "chetan_kn_conversation",
+    "said": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ",
+    "words": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "word by word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "word by word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ತಾಯಿಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "word by word, one wrong word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಹಿಂದೆ ನನ್ನ ಮನೆಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ಮನೆಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "word by word, one wrong word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಹಿಂದೆ ನನ್ನ ಮನೆಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ಮನೆಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 1,
+    "how": "wrong, noisy",
+    "voice": "chaitra_kn_narration",
+    "said": "ಹಿಂದೆ ನನ್ನ ಮನೆಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "heard": "ಹಿಂದೆ ನನ್ನ ಮನೆಯ ಬಸುರಿಂದ ನಾನು ಬಂದೆ",
+    "words": [
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "corrects",
+    "voice": "chaitra_kn_narration",
+    "said": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ತಲೆಗೆ ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ತಲೆಗೆ ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "corrects",
+    "voice": "chetan_kn_conversation",
+    "said": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ತಲೆಗೆ ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ತಲೆಗೆ ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "fluent",
+    "voice": "chaitra_kn_narration",
+    "said": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "fluent",
+    "voice": "chetan_kn_conversation",
+    "said": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "repeats",
+    "voice": "chaitra_kn_narration",
+    "said": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "repeats",
+    "voice": "chetan_kn_conversation",
+    "said": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "skips a word",
+    "voice": "chaitra_kn_narration",
+    "said": "ನಡುವಿನಲ್ಲಿ ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "skips a word",
+    "voice": "chetan_kn_conversation",
+    "said": "ನಡುವಿನಲ್ಲಿ ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "slow, noisy",
+    "voice": "chetan_kn_conversation",
+    "said": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "word by word",
+    "voice": "chaitra_kn_narration",
+    "said": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "word by word",
+    "voice": "chetan_kn_conversation",
+    "said": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ಕಾಲಿಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "word by word, one wrong word",
+    "voice": "chaitra_kn_narration",
+    "said": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ತಲೆಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ತಲೆಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "word by word, one wrong word",
+    "voice": "chetan_kn_conversation",
+    "said": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ತಲೆಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ತಲೆಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 2,
+    "how": "wrong, noisy",
+    "voice": "chaitra_kn_narration",
+    "said": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ತಲೆಗೆ ಇಳಿಯಿತು",
+    "heard": "ನಡುವಿನಲ್ಲಿ ಇದ್ದದ್ದು ತಲೆಗೆ ಇಳಿಯಿತು",
+    "words": [
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 3,
+    "how": "fluent",
+    "voice": "chaitra_kn_narration",
+    "said": "ಇವೆಲ್ಲಾ ತಿರಿಗಿ ಬಂತು",
+    "heard": "ಇವೆಲ್ಲಾ ತಿರುಗಿ ಬಂತು",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 3,
+    "how": "fluent",
+    "voice": "chetan_kn_conversation",
+    "said": "ಇವೆಲ್ಲಾ ತಿರಿಗಿ ಬಂತು",
+    "heard": "ಇವೆಲ್ಲಾ ತಿರುಗಿ ಬಂತು",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 3,
+    "how": "reads another line",
+    "voice": "chaitra_kn_narration",
+    "said": "ಎರಗುವೆ ನಿನಗೆ",
+    "heard": "ಎರಗುವೆ ನಿನಗೆ",
+    "words": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 3,
+    "how": "reads another line",
+    "voice": "chetan_kn_conversation",
+    "said": "ಎರಗುವೆ ನಿನಗೆ",
+    "heard": "ಎರಗುವೆ ನಿನಗೆ",
+    "words": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 3,
+    "how": "slow, noisy",
+    "voice": "chetan_kn_conversation",
+    "said": "ಇವೆಲ್ಲಾ ತಿರಿಗಿ ಬಂತು",
+    "heard": "ಇವೆಲ್ಲ ತಿರುಗಿ ಬಂತು.",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 3,
+    "how": "word by word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಇವೆಲ್ಲಾ ತಿರಿಗಿ ಬಂತು",
+    "heard": "ಇವೆಲ್ಲಾ ತಿರುಗಿ ಬಂತು",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 3,
+    "how": "word by word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಇವೆಲ್ಲಾ ತಿರಿಗಿ ಬಂತು",
+    "heard": "ಇವೆಲ್ಲ ತಿರುಗಿ ಬಂತು",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 3,
+    "how": "word by word, one wrong word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಇವೆಲ್ಲಾ ತಿರಿಗಿ ಬಂದು",
+    "heard": "ಇವೆಲ್ಲಾ ತಿರುಗಿ ಬಂದು",
+    "words": [
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 3,
+    "how": "word by word, one wrong word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಇವೆಲ್ಲಾ ತಿರಿಗಿ ಬಂದು",
+    "heard": "ಇವೆಲ್ಲಾ ತಿರುಗಿ ಬಂದು",
+    "words": [
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 3,
+    "how": "wrong, noisy",
+    "voice": "chaitra_kn_narration",
+    "said": "ಇವೆಲ್ಲಾ ತಿರಿಗಿ ಬಂದು",
+    "heard": "ಇವೆಲ್ಲ ತಿರುಗಿ ಬಂದು",
+    "words": [
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 4,
+    "how": "corrects",
+    "voice": "chaitra_kn_narration",
+    "said": "ಬಲ್ಲಾಳನು ಮನೆಯ ಮೊದಲಿನ ಬಲ್ಲಾಳನಾದನು",
+    "heard": "ಬಲ್ಲಾಳನು ಮನೆಯ ಮೊದಲಿನ ಬಲ್ಲಾಳನಾದನು",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 4,
+    "how": "corrects",
+    "voice": "chetan_kn_conversation",
+    "said": "ಬಲ್ಲಾಳನು ಮನೆಯ ಮೊದಲಿನ ಬಲ್ಲಾಳನಾದನು",
+    "heard": "ಬಲ್ಲಾಳನು ಮನೆಯ ಮೊದಲಿನ ಬಲ್ಲಾಳನಾಥನು.",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 4,
+    "how": "fluent",
+    "voice": "chaitra_kn_narration",
+    "said": "ಬಲ್ಲಾಳನು ಮೊದಲಿನ ಬಲ್ಲಾಳನಾದನು",
+    "heard": "ಬಲ್ಲಾಳನು ಮೊದಲಿನ ಬಲ್ಲಾಳನಾದನು",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 4,
+    "how": "fluent",
+    "voice": "chetan_kn_conversation",
+    "said": "ಬಲ್ಲಾಳನು ಮೊದಲಿನ ಬಲ್ಲಾಳನಾದನು",
+    "heard": "ಬಲ್ಲಾಳನು ಮೊದಲಿನ ಬಲ್ಲಾಳನಾದನು.",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 4,
+    "how": "skips a word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಬಲ್ಲಾಳನು ಬಲ್ಲಾಳನಾದನು",
+    "heard": "ಬಲ್ಲಾಳನು ಬಲ್ಲಾಳನಾದನು",
+    "words": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 4,
+    "how": "skips a word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಬಲ್ಲಾಳನು ಬಲ್ಲಾಳನಾದನು",
+    "heard": "ಬಲ್ಲಾಳನು, ಬಲ್ಲಾಳನಾಥನು.",
+    "words": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 4,
+    "how": "slow, noisy",
+    "voice": "chetan_kn_conversation",
+    "said": "ಬಲ್ಲಾಳನು ಮೊದಲಿನ ಬಲ್ಲಾಳನಾದನು",
+    "heard": "ಬಲ್ಲಾಳನು ಮೊದಲಿನ ಬಲ್ಲಾಳನಾಥನು",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 4,
+    "how": "word by word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಬಲ್ಲಾಳನು ಮೊದಲಿನ ಬಲ್ಲಾಳನಾದನು",
+    "heard": "ಬಲ್ಲಾಳನು ಮೊದಲಿನ ಬಲ್ಲಾಳನಾದನು",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 4,
+    "how": "word by word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಬಲ್ಲಾಳನು ಮೊದಲಿನ ಬಲ್ಲಾಳನಾದನು",
+    "heard": "ಬಲ್ಲಾಳನು ಮೊದಲಿನ ಬಲ್ಲಾಳನಾದನು.",
+    "words": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 4,
+    "how": "word by word, one wrong word",
+    "voice": "chaitra_kn_narration",
+    "said": "ಬಲ್ಲಾಳನು ಮನೆಯ ಬಲ್ಲಾಳನಾದನು",
+    "heard": "ಬಲ್ಲಾಳನು ಮನೆಯ ಬಲ್ಲಾಳನಾದನು",
+    "words": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 4,
+    "how": "word by word, one wrong word",
+    "voice": "chetan_kn_conversation",
+    "said": "ಬಲ್ಲಾಳನು ಮನೆಯ ಬಲ್ಲಾಳನಾದನು",
+    "heard": "ಬಲ್ಲಾಳನು ಮನೆಯ ಬಲ್ಲಾಳನಾದನು.",
+    "words": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "book": "koti-chennaya-1",
+    "line": 4,
+    "how": "wrong, noisy",
+    "voice": "chaitra_kn_narration",
+    "said": "ಬಲ್ಲಾಳನು ಮನೆಯ ಬಲ್ಲಾಳನಾದನು",
+    "heard": "ಬಲ್ಲಾಳನು ಮನೆಯ ಬಲ್ಲಾಳನಾದನು",
+    "words": [
+      true,
+      false,
+      true
+    ]
+  }
+]
