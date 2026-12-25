@@ -1,6 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { setTimeout as wait } from "node:timers/promises";
 import { load } from "cheerio";
+import corrections from "../content/source/corrections.json" with { type: "json" };
+import { applyCorrections } from "../lib/corrections.ts";
 
 const title = "ಕೋಟಿ ಚೆನ್ನಯ";
 const endpoint = new URL("https://kn.wikisource.org/w/api.php");
@@ -73,7 +75,8 @@ function correctTranscription(text: string): string {
 }
 
 const { text: html, revid } = await fetchPage();
-const book = correctTranscription(cleanText(html));
+if (revid !== 236040) throw new Error(`Expected Wikisource revision 236040, received ${revid}`);
+const book = applyCorrections(correctTranscription(cleanText(html)), corrections["koti-chennaya"]);
 const directory = new URL("../content/source/", import.meta.url);
 await mkdir(directory, { recursive: true });
 await writeFile(new URL("koti-chennaya.txt", directory), book);
