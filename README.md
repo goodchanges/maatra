@@ -18,6 +18,7 @@ We built Maatra for the **Read More Books** track of the Sarvam Year-End Hackath
 2. **The snake song.** Read the poem. Tap any word to hear it.
 3. **A page with no English letters.** Read the lines aloud. Words the app hears turn yellow.
 4. **Koti Chennaya.** Read the opening of the story. Retell each part aloud or type it. Go back to the page for an event you missed.
+5. **Your own page.** From Books, choose a photo of a printed Kannada page or try the 1924 scan. Come back as you learn more letters to see more of the page in Kannada.
 
 You can read the proof and both books without a login or microphone.
 
@@ -42,6 +43,7 @@ Maatra [looks for shapes](lib/letters.ts) that complete several syllables here a
 | Saaras `saaras:v4` | Turns a spoken retelling or a line read aloud into text. Maatra matches the text to the printed words. | [Retelling](app/api/retell/route.ts) · [Reading aloud](app/api/aloud/route.ts) |
 | Prism `sarvam-prism` | Decides which story events a retelling mentions. | [Retelling](app/api/retell/route.ts) |
 | Bulbul `bulbul:v4-flash` | Records the voice behind every word you can tap. | [Build word recordings](scripts/build-sounds.ts) |
+| Document AI `sarvam-vision-v1` | Reads a page photo. Maatra uses the printed text to show what you can already read. | [Page photos](app/api/page/route.ts) |
 
 We first planned to use Prism to choose where letters appear, but [our check failed](checks/RESULTS.md), so we don't.
 
@@ -52,12 +54,14 @@ An AI wrote the test retellings. Bulbul supplied the voices.
 - [Retelling](checks/RETELLING.md) — Prism got 203 of 208 decisions right across 49 retellings. It missed 5 events and credited none in error.
 - [Reading aloud](checks/ALOUD.md) — All 290 word decisions matched across 87 recordings. We wrote the rule after seeing 63 and made 24 more afterwards.
 - [Word recordings](checks/SOUNDS.md) — 333 of 410 transcriptions matched the printed words after removing spaces and punctuation. The other 77 need a listener.
+- [Page photos](checks/PAGES.md) — Document AI found 172 of 173 printed syllables in order on the poem page and 373 of 379 on the modern-font page. A computer made the rough photos from scans and rendered text. Extra text in the answer does not lower these counts.
 
 **Still open**
 
 - We haven't measured any beginner's reading yet.
 - No real reader's voice is in these results.
 - No fluent Kannada reader has checked the texts yet.
+- We haven't tested a real phone photo yet.
 
 ## Run it yourself
 
@@ -70,7 +74,7 @@ An AI wrote the test retellings. Bulbul supplied the voices.
 5. For live checks, set `SARVAM_API_KEY` in `.env.local`. Leave it empty to try the app without a key.
 6. Run `npm run dev` and open [http://localhost:3000](http://localhost:3000).
 
-Reading and word playback work without a key. Checking spoken lines and retellings, including typed ones, needs a key and can spend Sarvam credits.
+Reading, word playback and reopening a saved page work without a key. Checking spoken lines or retellings and reading a new photo need a key and can spend Sarvam credits. This includes typed retellings and the 1924 sample.
 
 | Command | Purpose | Can spend Sarvam credits? |
 | --- | --- | --- |
@@ -81,12 +85,17 @@ Reading and word playback work without a key. Checking spoken lines and retellin
 | `npm run test:e2e` | Build and run browser tests with stand-in responses | No |
 | `npm run coverage` | Count readable syllables | No |
 | `npm run check:aloud` | Check saved transcripts | No |
+| `npm run check:pages` | Compare saved Document AI answers with printed text | No |
 | `npm run build:sounds` and `npm run check:sounds` | Make and transcribe word recordings | Yes, for uncached requests |
 | `npm run check:retelling` and `npm run check:sarvam` | Run the Sarvam checks | Yes, for uncached requests |
 
 ## Privacy
 
-Your progress stays in your browser. Choose **Forget my letters** on the bookshelf to clear it.
+Your progress stays in your browser. **Forget my letters** on the bookshelf clears your progress and your saved page.
+
+Your browser resizes the photo and removes its location metadata before sending it to Sarvam Document AI. Maatra saves only the page text in your browser. **Remove this page** clears that text.
+
+Sarvam's [retention policy](https://docs.sarvam.ai/doc-ai/resources/data-retention) says it keeps uploads and results for **45 days by default**. Its [Parse guide](https://docs.sarvam.ai/doc-ai/parse/response-format) mentions 8 days. The app uses the longer period in its notice.
 
 Maatra sends recordings to Sarvam for transcription. Prism receives typed or transcribed retellings. Maatra doesn't save your recordings or retelling text. The server keeps request times and IP addresses in memory to limit checks.
 
