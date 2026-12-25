@@ -18,6 +18,7 @@
     "build:books": "node scripts/build-books.ts",
     "build:sounds": "node --env-file-if-exists=.env.local scripts/build-sounds.ts",
     "check:aloud": "node scripts/check-aloud.ts",
+    "check:pages": "node scripts/check-pages.ts",
     "check:retelling": "node --env-file-if-exists=.env.local scripts/check-retelling.ts",
     "check:sounds": "node --env-file-if-exists=.env.local scripts/check-sounds.ts"
   },
