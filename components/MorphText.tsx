@@ -5,7 +5,13 @@ import { isReadable, toLatinDigits, type Syllable, type Token } from "../lib/aks
 import { splitWords } from "../lib/words";
 import styles from "./MorphText.module.css";
 
+export type Playback = {
+  play: (native: string, id: string) => void;
+  playing: string | null;
+};
+
 type Props = {
+  playback?: Playback;
   tokens: Token[];
   learned: ReadonlySet<string>;
   introducing: string[];
@@ -79,7 +85,7 @@ function useLineBreaks(tokens: Token[]) {
   return paragraph;
 }
 
-export default function MorphText({ tokens, learned, introducing }: Props) {
+export default function MorphText({ tokens, learned, introducing, playback }: Props) {
   const paragraph = useLineBreaks(tokens);
   const [hint, setHint] = useState<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -101,18 +107,24 @@ export default function MorphText({ tokens, learned, introducing }: Props) {
   return (
     <p ref={paragraph} className={styles.text}>
       <span data-em="" aria-hidden className={styles.em} />
-      {splitWords(tokens).map(({ gap, parts }, index) => {
+      {splitWords(tokens).map(({ gap, parts, native, roman }, index) => {
         const spelling = (known: ReadonlySet<string>) => parts.map((part) => {
           if (typeof part === "string") return toLatinDigits(part);
           return isReadable(part, known) ? part.native : part.roman;
         }).join("");
         const hasLetters = parts.some((part) => typeof part !== "string");
+        const wordId = "word-" + index;
+        const play = () => playback?.play(native, wordId);
         return (
           <Fragment key={index}>
             {gap}
             {index > 0 && <br data-hard={gap.includes("\n") || undefined} />}
             <span className={styles.word} data-word={hasLetters ? "" : undefined}
+              data-playing={playback?.playing === wordId || undefined}
               data-before={spelling(before)} data-after={spelling(after)}>
+              {playback && native && (
+                <button type="button" className={styles.hear} aria-label={`Hear ${roman}`} onClick={play} />
+              )}
               <span className={styles.ink}>
                 {parts.map((part, i) => {
                   if (typeof part === "string") return toLatinDigits(part);
@@ -120,7 +132,7 @@ export default function MorphText({ tokens, learned, introducing }: Props) {
                   const id = index + "-" + i;
                   return (
                     <Letter key={id} syllable={part} fresh={!isReadable(part, before)}
-                      hinted={hint === id} onHint={() => showHint(id)} />
+                      hinted={hint === id} onHint={() => { showHint(id); play(); }} />
                   );
                 })}
               </span>

@@ -15,6 +15,7 @@
 .text[data-measuring] br:not([data-hard]) { display: none; }
 
 .word {
+  position: relative;
   display: inline-block;
   white-space: nowrap;
   vertical-align: baseline;
@@ -123,3 +124,18 @@
   0%, 20% { opacity: 0; }
   90%, 100% { opacity: 1; }
 }
+
+/* The word button is a sibling of the ink, beneath the syllable buttons. */
+.hear {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hear:focus-visible { outline: 2px solid var(--ink); }
+.hear + .ink { pointer-events: none; }
+.hear + .ink .letter { pointer-events: auto; }
+.word[data-playing] .hear { border-bottom: 2px solid var(--ink); }

@@ -8,13 +8,18 @@
 .poem section > p { line-height: 1.9; }
 
 .top {
+  margin-bottom: clamp(24px, 4.5vh, 52px);
+  font: 400 clamp(18px, 1.7vw, 21px)/1.3 var(--controls), sans-serif;
+}
+
+.top p { margin: 12px 0 0; }
+
+.top > div {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: clamp(24px, 4.5vh, 52px);
   padding-bottom: 8px;
   border-bottom: 1px solid #1b1f5e35;
-  font: 400 clamp(18px, 1.7vw, 21px)/1.3 var(--controls), sans-serif;
 }
 
 .top a {
@@ -72,3 +77,18 @@
   .guide { margin-top: 22px; }
   .reading section > p + div { margin-top: 28px; }
 }
+
+.example {
+  display: inline;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  text-underline-offset: .2em;
+}
+
+.example:focus-visible { outline: 2px solid var(--ink); }
+.example[data-playing] { text-decoration: underline; }

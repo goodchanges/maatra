@@ -64,6 +64,7 @@ export default function Shelf({ books }: { books: Book[] }) {
         })}
       </ul>
       {(learned.size > 0 || Object.keys(saved.books).length > 0) && <Forget count={learned.size} />}
+      <p className={styles.credit}>Words are spoken by Bulbul, an AI voice from Sarvam.</p>
     </div>
   );
 }

@@ -75,3 +75,10 @@
   .shelf h1 { margin-bottom: 10px; }
   .shelf li a { font-size: 19px; min-height: 46px; padding: 12px 22px 10px; }
 }
+
+.shelf .credit {
+  font-size: 16px;
+  max-width: none;
+  margin-top: 14px;
+  text-wrap: pretty;
+}

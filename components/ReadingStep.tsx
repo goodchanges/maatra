@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Token } from "../lib/akshara";
 import styles from "../app/page.module.css";
-import MorphText from "./MorphText";
+import MorphText, { type Playback } from "./MorphText";
 import { progress } from "./useProgress";
 
 type Props = {
+  playback?: Playback;
   scene?: number;
   page?: number;
   label: string;
@@ -31,7 +32,7 @@ function runningChanges(section: HTMLElement | null) {
 // own sequence while the same changes also enter the reader's shared set.
 export default function ReadingStep({
   scene, page, label, focus, tokens, learned, introducing, onLearn = progress.learn,
-  next, back, header, extraAction, footer,
+  next, back, header, extraAction, footer, playback,
 }: Props) {
   const section = useRef<HTMLElement>(null);
   const [revealed, setRevealed] = useState(introducing.length === 0);
@@ -94,7 +95,7 @@ export default function ReadingStep({
   return (
     <section ref={section} tabIndex={-1} data-scene={scene} data-page={page} aria-label={label}>
       {header}
-      <MorphText tokens={tokens} learned={known} introducing={introducing} />
+      <MorphText playback={playback} tokens={tokens} learned={known} introducing={introducing} />
       <div className={styles.actions}>
         <button className={styles.primary} onClick={advance}>Keep reading</button>
         {back && <button className={styles.quiet} onClick={back}>Back</button>}

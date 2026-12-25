@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { Playback } from "../../../components/MorphText";
 import ReadingStep from "../../../components/ReadingStep";
 import { progress, useProgress } from "../../../components/useProgress";
 import { shapeSound, tokenize, type Token } from "../../../lib/akshara";
@@ -13,8 +14,10 @@ import { examples, splitWords } from "../../../lib/words";
 import type { Book } from "../../catalog";
 import common from "../../page.module.css";
 import styles from "./reader.module.css";
+import { usePageAudio } from "./usePageAudio";
 
-function NewLetters({ shapes, known, tokens }: {
+function NewLetters({ shapes, known, tokens, playback }: {
+  playback: Playback;
   shapes: string[]; known: ReadonlySet<string>; tokens: Token[];
 }) {
   if (!shapes.length) return null;
@@ -27,7 +30,14 @@ function NewLetters({ shapes, known, tokens }: {
         {shapes.map((shape, i) => (
           <li key={shape}>
             <span lang="kn">{/^\p{M}/u.test(shape) ? "◌" + shape : shape}</span>
-            <span>{shapeSound(shape)}, as in {words[i].roman}</span>
+            <span>
+              {shapeSound(shape)}, as in{" "}
+              <button className={styles.example} type="button"
+                data-playing={playback.playing === "example-" + i || undefined}
+                onClick={() => playback.play(words[i].native, "example-" + i)}>
+                {words[i].roman}
+              </button>
+            </span>
           </li>
         ))}
       </ul>
@@ -79,6 +89,7 @@ function BookPage({ book, pages, index, saved, move, focus }: PageProps) {
     progress.open(book.id, index, pages.length, letters);
   }, [book.id, index, pages.length]);
 
+  const playback = usePageAudio(pages[index]);
   const label = `Page ${index + 1} of ${pages.length}`;
   return (
     <ReadingStep
@@ -88,6 +99,7 @@ function BookPage({ book, pages, index, saved, move, focus }: PageProps) {
       tokens={pages[index]}
       learned={saved.learned}
       introducing={shapes}
+      playback={playback}
       onLearn={onLearn}
       next={() => {
         progress.finish(book.id, index, pages.length);
@@ -96,11 +108,16 @@ function BookPage({ book, pages, index, saved, move, focus }: PageProps) {
       back={index > 0 ? () => move(index - 1) : undefined}
       header={
         <header className={styles.top}>
-          <Link href="/books">Books</Link>
-          <span>{label}</span>
+          <div>
+            <Link href="/books">Books</Link>
+            <span>{label}</span>
+          </div>
+          {index === 0 && <p>Tap any word to hear it.</p>}
         </header>
       }
-      footer={(known) => <NewLetters shapes={shapes} known={known} tokens={pages[index]} />}
+      footer={(known) => (
+        <NewLetters shapes={shapes} known={known} tokens={pages[index]} playback={playback} />
+      )}
     />
   );
 }
