@@ -1,6 +1,25 @@
 import { expect, it } from "vitest";
 import { cases, letters } from "../checks/page-cases.json";
 import { orderedSyllables, pageStats, pageText, renderPage } from "./page";
+import { tokenize } from "./akshara";
+import { readablePercent } from "./order";
+import { syllables } from "./pages";
+
+const [first, last] = letters.nine;
+const almost = (first + " ").repeat(400) + last;
+it.each([
+  { readable: 400, text: almost, learned: [first], percent: 99 },
+  { readable: 1, text: almost, learned: [last], percent: 1 },
+  { readable: 0, text: almost, learned: [], percent: 0 },
+  { readable: 401, text: almost, learned: [first, last], percent: 100 },
+  { readable: 0, text: "", learned: [], percent: 0 },
+])("shows $percent% for $readable readable syllables (case %#)", ({ text, learned, percent }) => {
+  const known = new Set(learned);
+  const units = syllables(tokenize(text));
+  expect(units).toHaveLength(text ? 401 : 0);
+  expect(pageStats(text, known).percent).toBe(percent);
+  expect(readablePercent(units, known)).toBe(percent);
+});
 
 it.each(cases)("matches the supplied results for $name", ({ blocks, expected }) => {
   const text = pageText(blocks);

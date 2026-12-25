@@ -6,7 +6,7 @@ import { progress, useProgress } from "../../components/useProgress";
 import { savedPage, useSavedPage } from "../../components/useSavedPage";
 import { render, tokenize } from "../../lib/akshara";
 import { aloudPage } from "../../lib/aloud-page";
-import { coverage } from "../../lib/order";
+import { readablePercent } from "../../lib/order";
 import { makePages, syllables } from "../../lib/pages";
 import { bookmark } from "../../lib/progress";
 import type { Book } from "../catalog";
@@ -52,7 +52,7 @@ export default function Shelf({ books }: { books: Book[] }) {
       <ul>
         {books.map(({ id, title, text, kind, description }) => {
           const pages = makePages(text, kind);
-          const percent = Math.round(100 * coverage(syllables(pages.flat()), learned));
+          const percent = readablePercent(syllables(pages.flat()), learned);
           const position = bookmark(saved, id, pages.length);
           const finished = position?.finished === pages.length && !position.pendingPart;
           const resume = position && !(position.current === 0 && position.finished === pages.length);
@@ -76,7 +76,7 @@ export default function Shelf({ books }: { books: Book[] }) {
         })}
       </ul>
       <Link className={`${styles.invitation} ${styles.page}`} href="/page">
-        {page ? `Your page: you can read ${Math.round(100 * coverage(syllables(tokenize(page)), learned))}% of it`
+        {page ? `Your page: you can read ${readablePercent(syllables(tokenize(page)), learned)}% of it`
           : "Have your own Kannada page? Take a photo of it."}
       </Link>
       {(page || learned.size > 0 || Object.keys(saved.books).length > 0) && <Forget count={learned.size} />}

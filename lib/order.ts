@@ -23,6 +23,14 @@ export function coverage(syllables: Syllable[], learned: ReadonlySet<string>): n
   return readable / syllables.length;
 }
 
+export function readablePercent(syllables: Syllable[], learned: ReadonlySet<string>): number {
+  if (!syllables.length) return 0;
+  const fraction = coverage(syllables, learned);
+  if (fraction === 0) return 0;
+  if (fraction === 1) return 100;
+  return Math.min(99, Math.max(1, Math.round(100 * fraction)));
+}
+
 function choose(groups: Group[], learned: ReadonlySet<string>): string | null {
   const scores = new Map<string, Score>();
   for (const { syllable, weight } of groups) {

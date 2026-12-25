@@ -49,6 +49,17 @@ async function display(page: Page, text: string, shapes: string[]) {
   await fit(page);
 }
 
+for (const [index, percent] of [[0, 99], [1, 1]]) {
+  test(`the bookshelf link and result both show ${percent}% for partial coverage`, async ({ page }) => {
+    const [first, last] = data.letters.nine;
+    await learned(page, [data.letters.nine[index]]);
+    await page.addInitScript(text => localStorage.setItem("maatra:page", text), (first + " ").repeat(400) + last);
+    await page.goto("/books");
+    await link(page, `Your page: you can read ${percent}% of it`).tap({ timeout: 5000 });
+    await expect(heading(page, `You can already read ${percent}% of this page.`)).toBeFocused();
+  });
+}
+
 test("opens the page from the bookshelf", async ({ page }) => {
   await page.goto("/books");
   await expect(link(page, invitation)).toHaveAttribute("href", "/page");
