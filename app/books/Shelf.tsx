@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { progress, useProgress } from "../../components/useProgress";
+import { savedPage, useSavedPage } from "../../components/useSavedPage";
 import { render, tokenize } from "../../lib/akshara";
 import { aloudPage } from "../../lib/aloud-page";
 import { coverage } from "../../lib/order";
@@ -25,7 +26,10 @@ function Forget({ count }: { count: number }) {
           </p>
           <div className={common.actions}>
             <button className={common.primary}>Keep them</button>
-            <button className={common.quiet} onClick={progress.forget}>Forget them</button>
+            <button className={common.quiet} onClick={() => {
+              savedPage.clear();
+              progress.forget();
+            }}>Forget them</button>
           </div>
         </form>
       </dialog>
@@ -35,6 +39,7 @@ function Forget({ count }: { count: number }) {
 
 export default function Shelf({ books }: { books: Book[] }) {
   const saved = useProgress();
+  const page = useSavedPage();
   if (!saved) return null;
   const learned = new Set(saved.learned);
 
@@ -70,7 +75,11 @@ export default function Shelf({ books }: { books: Book[] }) {
           );
         })}
       </ul>
-      {(learned.size > 0 || Object.keys(saved.books).length > 0) && <Forget count={learned.size} />}
+      <Link className={`${styles.invitation} ${styles.page}`} href="/page">
+        {page ? `Your page: you can read ${Math.round(100 * coverage(syllables(tokenize(page)), learned))}% of it`
+          : "Have your own Kannada page? Take a photo of it."}
+      </Link>
+      {(page || learned.size > 0 || Object.keys(saved.books).length > 0) && <Forget count={learned.size} />}
       <p className={styles.credit}>Words are spoken by Bulbul, an AI voice from Sarvam.</p>
     </div>
   );

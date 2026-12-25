@@ -48,6 +48,12 @@
 
 .shelf li a { flex-shrink: 0; }
 
+.page {
+  display: block;
+  border-top: 1px solid #1b1f5e35;
+  padding-block: 20px 12px;
+}
+
 .forget {
   background: none;
   color: inherit;
