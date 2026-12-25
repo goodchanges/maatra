@@ -86,6 +86,7 @@ async function onPage(page: Page, n: number, total: number) {
 async function skipPart(page: Page, n: number) {
   if (![8, 16, 23, 29].includes(n)) return;
   await expect(page.getByRole("heading", { name: "What happened so far?" })).toBeVisible();
+  await page.clock.fastForward(500);
   await button(page, "Skip").tap();
 }
 

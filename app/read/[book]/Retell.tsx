@@ -31,7 +31,13 @@ export default function Retell({ part, onComplete, onContinue, onPage }: Props) 
   const heading = useRef<HTMLHeadingElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
   const active = useRef<AbortController | null>(null);
+  const acceptAfter = useRef(0);
   const actions = `${common.actions} ${styles.actions}`;
+
+  useLayoutEffect(() => {
+    // The second tap on Keep reading can land on a newly mounted button.
+    acceptAfter.current = performance.now() + 500;
+  }, []);
 
   useLayoutEffect(() => {
     if (screen.kind === "typing") box.current?.focus();
@@ -65,9 +71,10 @@ export default function Retell({ part, onComplete, onContinue, onPage }: Props) 
     body.set(spoken ? "audio" : "text", input);
     show({ kind: "checking", spoken });
     setDraft("");
+    const timer = window.setTimeout(() => attempt.abort(), 15000);
     try {
       const response = await fetch("/api/retell", {
-        method: "POST", body, signal: AbortSignal.any([attempt.signal, AbortSignal.timeout(15000)]),
+        method: "POST", body, signal: attempt.signal,
       });
       const result = await response.json();
       if (attempt.signal.aborted) return;
@@ -82,8 +89,10 @@ export default function Retell({ part, onComplete, onContinue, onPage }: Props) 
       show({ kind: "result", mentioned: result.mentioned, heard: spoken ? result.text : undefined });
       onComplete();
     } catch {
-      if (!attempt.signal.aborted) show({ kind: "failed" });
+      // Leaving clears active. A timeout aborts this same, still-current check.
+      if (active.current === attempt) show({ kind: "failed" });
     } finally {
+      window.clearTimeout(timer);
       if (active.current === attempt) active.current = null;
     }
   }
@@ -134,7 +143,9 @@ export default function Retell({ part, onComplete, onContinue, onPage }: Props) 
         {screen.kind === "start" && screen.silent && (
           <p role="status">We didn&apos;t hear anything. Try again, or type it.</p>
         )}
-        <div className={`${actions} ${styles.start}`}>
+        <div className={`${actions} ${styles.start}`} onClickCapture={(event) => {
+          if (performance.now() < acceptAfter.current) event.stopPropagation();
+        }}>
           <button className={common.primary} onClick={start} disabled={screen.kind === "permission"}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">

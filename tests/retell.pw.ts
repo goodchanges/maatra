@@ -15,7 +15,7 @@ const box = (page: Page) => page.getByRole("textbox", { name: "Your story" });
 const tracks = (page: Page) => page.evaluate(() => window.micTracks.map((track) => track.readyState));
 
 declare global {
-  interface Window { micTracks: MediaStreamTrack[] }
+  interface Window { micTracks: MediaStreamTrack[]; micCalls: number; checkSignal?: AbortSignal | null }
 }
 
 async function review(page: Page, state: string) {
@@ -27,7 +27,7 @@ async function review(page: Page, state: string) {
   }
 }
 
-async function openPart(page: Page, allowMic = true) {
+async function openPart(page: Page, allowMic = true, freeze = false) {
   await page.context().grantPermissions(allowMic ? ["microphone"] : []);
   if (!allowMic) {
     // Chromium's auto-accept flag takes precedence over grantPermissions([]).
@@ -46,9 +46,11 @@ async function openPart(page: Page, allowMic = true) {
       const books = { "koti-chennaya-1": { current: 7, seen: 8, finished: 7 } };
       localStorage.setItem("maatra:v1", JSON.stringify({ learned: [], books }));
     }
+    window.micCalls = 0;
     window.micTracks = [];
     const getMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
     navigator.mediaDevices.getUserMedia = async (constraints) => {
+      window.micCalls++;
       const stream = await getMedia(constraints);
       window.micTracks.push(...stream.getTracks());
       return stream;
@@ -70,11 +72,80 @@ async function openPart(page: Page, allowMic = true) {
   page.on("pageerror", (error) => { expect.soft(error).toBeUndefined(); });
   await page.goto(path);
   await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "8");
+  if (freeze) await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 1000));
   await button(page, "Keep reading").tap();
   await expect(page.getByRole("heading", { name: "What happened so far?" })).toBeVisible();
   expect(await tracks(page)).toEqual([]);
+  if (!freeze) await page.clock.fastForward(500);
   return { requests, reply: response.resolve };
 }
+
+test("retelling buttons ignore a second tap at 400 ms and presses through 499 ms", async ({ page }) => {
+  await openPart(page, true, true);
+  await page.clock.fastForward(400);
+  await button(page, "Start talking").tap();
+  expect(await page.evaluate(() => window.micCalls)).toBe(0);
+  await page.clock.fastForward(99);
+  await button(page, "Type instead").press("Enter");
+  await button(page, "Skip").press("Enter");
+  await expect(button(page, "Start talking")).toBeVisible();
+  await page.clock.fastForward(1);
+  await button(page, "Type instead").press("Enter");
+  await expect(box(page)).toBeVisible();
+});
+
+test.describe("without AbortSignal.any", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      Reflect.deleteProperty(AbortSignal, "any");
+      const original = window.fetch;
+      window.fetch = (resource, options) => {
+        if (resource === "/api/retell") window.checkSignal = options?.signal;
+        return original(resource, options);
+      };
+    });
+  });
+
+  test("a check succeeds on older phones", async ({ page }) => {
+    const { reply } = await openPart(page);
+    expect(await page.evaluate(() => typeof AbortSignal.any)).toBe("undefined");
+    await button(page, "Type instead").tap();
+    await box(page).fill(typed);
+    reply({ json: { text: typed, mentioned: ["hunt"] } });
+    await button(page, "Check").tap();
+    await expect(page.locator("main")).toContainText("You remembered 1 of 4.");
+  });
+
+  for (const leave of [false, true]) {
+    test(leave ? "leaving cancels the check quietly" : "the check times out at 15 seconds", async ({ page }) => {
+      const { requests, reply } = await openPart(page);
+      await button(page, "Type instead").tap();
+      await box(page).fill(typed);
+      await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 1000));
+      await button(page, "Check").tap();
+      await expect.poll(() => requests.length).toBe(1);
+      const main = page.locator("main");
+      await page.clock.fastForward(14999);
+      await expect(main).toContainText("Reading your story…");
+      if (leave) {
+        await link(page, "Books").tap();
+        await expect(page).toHaveURL("/books");
+        await expect.poll(() => page.evaluate(() => window.checkSignal?.aborted)).toBe(true);
+      }
+      await page.clock.fastForward(1);
+      const failure = "We couldn't check it this time. Here's what happened:";
+      if (leave) {
+        await expect(main).not.toContainText(failure);
+        await expect(link(page, "Continue on page 9")).toBeVisible();
+      } else {
+        await expect(main).toContainText(failure);
+        expect(await page.evaluate(() => window.checkSignal?.aborted)).toBe(true);
+        await expect(button(page, "Keep reading")).toBeVisible();
+      }
+      reply({ json: { text: typed, mentioned: ["hunt"] } });
+    });
+  }
+});
 
 test("talk, check once, correct a missed event and try again", async ({ page }) => {
   const { requests, reply } = await openPart(page);
@@ -183,6 +254,7 @@ test("leaving stops the mic, page 9 resumes the retelling until skipped, and For
   await page.reload();
   await link(page, "Continue on page 9").tap();
   await expect(button(page, "Start talking")).toBeVisible();
+  await page.clock.fastForward(500);
   await button(page, "Skip").tap();
   await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "9");
   await page.reload();
