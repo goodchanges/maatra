@@ -84,7 +84,7 @@ async function onPage(page: Page, n: number, total: number) {
 }
 
 async function skipPart(page: Page, n: number) {
-  if (![8, 16, 23, 29].includes(n)) return;
+  if (![9, 17, 24, 29].includes(n)) return;
   await expect(page.getByRole("heading", { name: "What happened so far?" })).toBeVisible();
   await page.clock.fastForward(500);
   await button(page, "Skip").tap();
@@ -163,8 +163,8 @@ for (const input of ["touch", "keyboard"]) {
         await activate(page, link(page, "Read Koti Chennaya"), keyboard);
       } else {
         await expect(end).toHaveText("You finished the opening of Koti Chennaya.");
-        expect(learned).toHaveLength(33);
-        await expect(page.locator("main")).toContainText("You know 33 letters.");
+        expect(learned).toHaveLength(32);
+        await expect(page.locator("main")).toContainText("You know 32 letters.");
         await snapshot(page, "story-end");
       }
     }
@@ -219,8 +219,8 @@ test("a new reader can open the story directly and finish it", async ({ page }) 
     await keep(page).tap();
     await skipPart(page, n);
   }
-  await expect(page.locator("main")).toContainText("You know 27 letters.");
-  expect((await saved(page)).learned).toHaveLength(27);
+  await expect(page.locator("main")).toContainText("You know 26 letters.");
+  expect((await saved(page)).learned).toHaveLength(26);
 });
 
 test("reload and Back preserve learning, Keep them preserves the shelf, Forget them resets it", async ({ page }) => {

@@ -43,7 +43,7 @@ async function openPart(page: Page, allowMic = true, freeze = false) {
     // An old bookmark, only on the first load. Reloads must use the reader's own writes.
     if (!sessionStorage.seeded) {
       sessionStorage.seeded = "yes";
-      const books = { "koti-chennaya-1": { current: 7, seen: 8, finished: 7 } };
+      const books = { "koti-chennaya-1": { current: 8, seen: 9, finished: 8 } };
       localStorage.setItem("maatra:v1", JSON.stringify({ learned: [], books }));
     }
     window.micCalls = 0;
@@ -71,7 +71,7 @@ async function openPart(page: Page, allowMic = true, freeze = false) {
   });
   page.on("pageerror", (error) => { expect.soft(error).toBeUndefined(); });
   await page.goto(path);
-  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "8");
+  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "9");
   if (freeze) await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 1000));
   await button(page, "Keep reading").tap();
   await expect(page.getByRole("heading", { name: "What happened so far?" })).toBeVisible();
@@ -136,7 +136,7 @@ test.describe("without AbortSignal.any", () => {
       const failure = "We couldn't check it this time. Here's what happened:";
       if (leave) {
         await expect(main).not.toContainText(failure);
-        await expect(link(page, "Continue on page 9")).toBeVisible();
+        await expect(link(page, "Continue on page 10")).toBeVisible();
       } else {
         await expect(main).toContainText(failure);
         expect(await page.evaluate(() => window.checkSignal?.aborted)).toBe(true);
@@ -169,13 +169,13 @@ test("talk, check once, correct a missed event and try again", async ({ page }) 
   await expect(main).toContainText(spoken);
   await expect(main).toContainText("Checked by Sarvam's Prism.");
   await expect(main).toContainText("Also in this part");
-  await expect(link(page, "page 7")).toBeVisible();
+  await expect(link(page, "page 8")).toBeVisible();
   for (const event of story.parts[0].events) await expect(main).toContainText(event.text);
   await review(page, "result");
   await button(page, "I said that").tap();
   await expect(main).toContainText("You remembered 4 of 4.");
   await expect(main).toContainText("He passed out.");
-  await expect(link(page, "page 7")).toHaveCount(0);
+  await expect(link(page, "page 8")).toHaveCount(0);
   await expect(button(page, "I said that")).toHaveCount(0);
   await button(page, "Try again").tap();
   await expect(button(page, "Start talking")).toBeVisible();
@@ -205,10 +205,10 @@ test("type once, follow a missed event to its page and read past the part again"
   expect(Object.fromEntries(data)).toEqual({ part: "1", text: typed });
   expect(await tracks(page)).toEqual([]);
   expect(await page.evaluate(() => localStorage.getItem("maatra:v1"))).not.toContain(typed);
-  await link(page, "page 7").tap();
-  for (const number of [7, 8, 9]) {
+  await link(page, "page 8").tap();
+  for (const number of [8, 9, 10]) {
     await expect(page.locator("[data-page]")).toHaveAttribute("data-page", String(number));
-    if (number < 9) await button(page, "Keep reading").tap();
+    if (number < 10) await button(page, "Keep reading").tap();
   }
 });
 
@@ -227,7 +227,7 @@ test("refused microphone allows typing and a failed check still gives the recap"
   for (const event of story.parts[0].events) await expect(main).toContainText(event.text);
   await review(page, "failed");
   await button(page, "Keep reading").tap();
-  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "9");
+  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "10");
 });
 
 test("recording stops at 25 seconds and silence allows another attempt", async ({ page }) => {
@@ -245,24 +245,24 @@ test("recording stops at 25 seconds and silence allows another attempt", async (
   await expect(box(page)).toBeVisible();
 });
 
-test("leaving stops the mic, page 9 resumes the retelling until skipped, and Forget clears it", async ({ page }) => {
+test("leaving stops the mic, page 10 resumes the retelling until skipped, and Forget clears it", async ({ page }) => {
   const { requests } = await openPart(page);
   await button(page, "Start talking").tap();
   await expect(button(page, "Done")).toBeVisible();
   await link(page, "Books").tap();
   await expect.poll(() => tracks(page)).toEqual(["ended"]);
   await page.reload();
-  await link(page, "Continue on page 9").tap();
+  await link(page, "Continue on page 10").tap();
   await expect(button(page, "Start talking")).toBeVisible();
   await page.clock.fastForward(500);
   await button(page, "Skip").tap();
-  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "9");
+  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "10");
   await page.reload();
-  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "9");
+  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "10");
   await button(page, "Back").tap();
-  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "8");
-  await button(page, "Keep reading").tap();
   await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "9");
+  await button(page, "Keep reading").tap();
+  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "10");
   await link(page, "Books").tap();
   await button(page, "Forget my letters").tap();
   await button(page, "Forget them").tap();
@@ -270,7 +270,7 @@ test("leaving stops the mic, page 9 resumes the retelling until skipped, and For
   expect(requests).toHaveLength(0);
 });
 
-test("no events means an unscored recap, then Keep reading resumes on page 9", async ({ page }) => {
+test("no events means an unscored recap, then Keep reading resumes on page 10", async ({ page }) => {
   const { reply } = await openPart(page);
   await button(page, "Type instead").tap();
   await box(page).fill("Only the trees.");
@@ -280,7 +280,7 @@ test("no events means an unscored recap, then Keep reading resumes on page 9", a
   await expect(page.locator("main")).not.toContainText("You remembered");
   for (const event of story.parts[0].events) await expect(page.locator("main")).toContainText(event.text);
   await button(page, "Keep reading").tap();
-  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "9");
+  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "10");
   await page.reload();
-  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "9");
+  await expect(page.locator("[data-page]")).toHaveAttribute("data-page", "10");
 });

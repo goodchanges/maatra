@@ -17,7 +17,7 @@ describe("book pages", () => {
   it("keeps the retelling events within their parts of the 29-page opening", () => {
     // Check every event's page number again if the story's pagination ever changes.
     expect(makePages(story, "story")).toHaveLength(29);
-    expect(storyEvents.parts.map((part) => part.pages)).toEqual([[1, 8], [9, 16], [17, 23], [24, 29]]);
+    expect(storyEvents.parts.map((part) => part.pages)).toEqual([[1, 9], [10, 17], [18, 24], [25, 29]]);
     for (const { pages: [start, end], events } of storyEvents.parts) {
       for (const event of events) {
         expect(event.page).toBeGreaterThanOrEqual(start);
@@ -33,12 +33,12 @@ describe("book pages", () => {
     for (const page of pages) expect(native(page).split("\n")).toHaveLength(4);
   });
 
-  it("keeps paragraphs separate and all 483 words in order within the roman limit", () => {
+  it("keeps paragraphs separate and all 479 words in order within the roman limit", () => {
     const pages = makePages(story, "story");
     expect(pages).toHaveLength(29);
     const words = pages.map(native).join(" ").split(/\s+/);
     // The source has a standalone hyphen. Keep it in the round trip below.
-    expect(words.filter((word) => /\p{L}/u.test(word))).toHaveLength(483);
+    expect(words.filter((word) => /\p{L}/u.test(word))).toHaveLength(479);
     expect(story.endsWith("ಎಂಬವನು ಒಬ್ಬನಾಗಿದ್ದನು.")).toBe(true);
     expect(words).toEqual(story.split(/\s+/));
     const paragraphs = story.split(/\r?\n\r?\n/);
@@ -112,13 +112,13 @@ function walk(text: string, kind: Kind, start: string[]) {
 it("applies the core rule on every page for all three starting sets", () => {
   const verses = walk(poem, "poem", proof);
   expect(verses.additions).toEqual([["ಬ", "ೆ", "ಲ"], ["ೀ", "ಳ", "ಹ"], ["ತ", "ನ್ನ"], ["ಎ", "ು", "ಸ"]]);
-  expect(verses.percents).toEqual([68, 69, 79, 65]);
+  expect(verses.percents).toEqual([68, 67, 79, 65]);
   expect(verses.learned).toHaveLength(20);
   walk(poem, "poem", []);
   walk(poem, "poem", verses.learned);
   walk(story, "story", proof);
   const after = walk(story, "story", verses.learned);
   const direct = walk(story, "story", []);
-  expect([after.percents[0], after.percents[28], after.learned.length]).toEqual([64, 90, 33]);
-  expect([direct.percents[0], direct.percents[28], direct.learned.length]).toEqual([9, 79, 27]);
+  expect([after.percents[0], after.percents[28], after.learned.length]).toEqual([65, 89, 32]);
+  expect([direct.percents[0], direct.percents[28], direct.learned.length]).toEqual([8, 80, 26]);
 });

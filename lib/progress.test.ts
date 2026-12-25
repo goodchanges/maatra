@@ -18,7 +18,7 @@ describe("story retellings", () => {
   it("leaves each new part pending on reload until told or skipped, even at the end", () => {
     const disk = memory();
     const resume = () => createProgressStore(() => disk);
-    const ends = [8, 16, 23, 29];
+    const ends = [9, 17, 24, 29];
     const store = resume();
     for (let page = 1; page <= 29; page++) {
       store.open(story, page - 1, 29);
@@ -41,29 +41,29 @@ describe("story retellings", () => {
     }
   });
 
-  it("resumes old page 9 bookmarks without interrupting the reader or a reread", () => {
-    const old = { current: 8, seen: 9, finished: 8 };
+  it("resumes old page 10 bookmarks without interrupting the reader or a reread", () => {
+    const old = { current: 9, seen: 10, finished: 9 };
     const disk = memory(JSON.stringify({ learned: [], books: { [story]: old } }));
     const store = createProgressStore(() => disk);
     expect(store.getSnapshot().books[story]).toEqual(old);
-    store.open(story, 7, 29);
-    store.finish(story, 7, 29);
+    store.open(story, 8, 29);
+    store.finish(story, 8, 29);
     expect(store.getSnapshot().books[story]).toEqual(old);
   });
 
   it("ignores misplaced part numbers, never interrupts the poem and forgets pending parts", () => {
     const disk = memory(JSON.stringify({ learned: [], books: {
-      [story]: { current: 8, seen: 8, finished: 8, pendingPart: 3 },
+      [story]: { current: 9, seen: 9, finished: 9, pendingPart: 3 },
       [poem]: { current: 0, seen: 4, finished: 4, pendingPart: 1 },
     } }));
     const store = createProgressStore(() => disk);
-    expect(store.getSnapshot().books[story]).toEqual({ current: 8, seen: 8, finished: 8 });
+    expect(store.getSnapshot().books[story]).toEqual({ current: 9, seen: 9, finished: 9 });
     expect(store.getSnapshot().books[poem]).toEqual({ current: 0, seen: 4, finished: 4 });
-    store.finish(story, 15, 29);
+    store.finish(story, 16, 29);
     expect(store.getSnapshot().books[story]?.pendingPart).toBe(2);
     store.forget();
     expect(createProgressStore(() => disk).getSnapshot().books).toEqual({});
-    store.finish(story, 7, 29);
+    store.finish(story, 8, 29);
     expect(store.getSnapshot().books[story]?.pendingPart).toBe(1);
   });
 });

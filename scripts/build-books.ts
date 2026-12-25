@@ -1,5 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { setTimeout as wait } from "node:timers/promises";
+import corrections from "../content/source/corrections.json" with { type: "json" };
+import { applyCorrections } from "../lib/corrections.ts";
 
 const source = new URL("../content/source/koti-chennaya.txt", import.meta.url);
 const books = new URL("../content/books/", import.meta.url);
@@ -69,16 +71,16 @@ async function opening() {
   if (end < 0) throw new Error("Missing closing sentence of the Koti Chennaya excerpt");
   const story = opening.slice(0, end + ending.length);
   const words = story.split(/\s+/u).filter((word) => /\p{L}/u.test(word));
-  if (story.split("\n\n").length !== 10 || words.length !== 483) {
-    throw new Error("Unexpected Koti Chennaya excerpt. Expected 10 paragraphs and 483 words.");
+  if (story.split("\n\n").length !== 10 || words.length !== 479) {
+    throw new Error("Unexpected Koti Chennaya excerpt. Expected 10 paragraphs and 479 words.");
   }
   return story;
 }
 
 const story = await opening();
-const poem = await fetchPoem();
+const poem = applyCorrections(await fetchPoem(), corrections["haavina-haadu"]);
 await mkdir(books, { recursive: true });
 await writeFile(new URL("haavina-haadu.txt", books), poem + "\n");
 await writeFile(new URL("koti-chennaya-1.txt", books), story + "\n");
 console.log(`The snake song: 4 verses, 16 lines from revision ${revision} fetched on ${new Date().toISOString()}.`);
-console.log("Koti Chennaya: 10 paragraphs, 483 words from the local text.");
+console.log("Koti Chennaya: 10 paragraphs, 479 words from the local text.");
