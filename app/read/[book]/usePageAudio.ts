@@ -10,7 +10,7 @@ const files: Record<string, string> = manifest;
 
 // BookPage is keyed by page. Its player and preloaded sounds live only as
 // long as the displayed page, even when two pages contain the same word.
-export function usePageAudio(tokens: Token[]): Playback {
+export function usePageAudio(tokens: Token[]): Playback & { stop: () => void } {
   const clips = useRef(new Map<string, HTMLAudioElement>());
   const current = useRef<{ audio: HTMLAudioElement } | null>(null);
   const [playing, setPlaying] = useState<string | null>(null);
@@ -35,10 +35,14 @@ export function usePageAudio(tokens: Token[]): Playback {
     };
   }, [tokens]);
 
-  function play(native: string, id: string) {
+  function stop() {
     current.current?.audio.pause();
     current.current = null;
     setPlaying(null);
+  }
+
+  function play(native: string, id: string) {
+    stop();
     const audio = clips.current.get(native);
     if (!audio || audio.error) return;
 
@@ -46,22 +50,22 @@ export function usePageAudio(tokens: Token[]): Playback {
     // play() promise can settle after the user has already switched words.
     const attempt = { audio };
     current.current = attempt;
-    const stop = () => {
+    const ended = () => {
       if (current.current === attempt) {
         current.current = null;
         setPlaying(null);
       }
     };
-    audio.onended = audio.onerror = stop;
+    audio.onended = audio.onerror = ended;
     try {
       if (audio.currentTime > 0) audio.currentTime = 0;
       void audio.play().then(() => {
         if (current.current === attempt && !audio.paused) setPlaying(id);
-      }, stop);
+      }, ended);
     } catch {
-      stop();
+      ended();
     }
   }
 
-  return { play, playing };
+  return { play, playing, stop };
 }

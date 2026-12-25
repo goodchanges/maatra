@@ -7,6 +7,7 @@ export async function record(
   onTime: (seconds: number) => void,
   onAudio: (audio: File) => void,
   onError: () => void,
+  limitSeconds = 25,
 ) {
   const mimeType = formats.find((type) => MediaRecorder.isTypeSupported(type));
   if (!mimeType) throw new Error("No supported recording format");
@@ -23,8 +24,8 @@ export async function record(
     recorder.ondataavailable = (event) => chunks.push(event.data);
     recorder.start();
     const start = Date.now();
-    const clock = window.setInterval(() => onTime(Math.min(25, Math.floor((Date.now() - start) / 1000))), 250);
-    const limit = window.setTimeout(stop, 25000);
+    const clock = window.setInterval(() => onTime(Math.min(limitSeconds, Math.floor((Date.now() - start) / 1000))), 250);
+    const limit = window.setTimeout(stop, limitSeconds * 1000);
 
     function stop() {
       window.clearInterval(clock);
