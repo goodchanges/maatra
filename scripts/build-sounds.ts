@@ -29,7 +29,7 @@ function completeMP3(data: Buffer) {
 const folder = "public/sounds/";
 const words = inventory();
 const missing = words.filter(({ file }) => !existsSync(folder + file) || !completeMP3(readFileSync(folder + file)));
-const count = missing.reduce((sum, word) => sum + [...word.native].length, 0);
+const count = missing.reduce((sum, word) => sum + [...word.spoken].length, 0);
 console.log(words.length + " words in both books. " + missing.length + " new words, " + count +
   " characters, estimated " + (count * 2 / 1000).toFixed(3) + " credits.");
 if (count > 4000) throw new Error("More than 4,000 new characters. Stopping before any Sarvam calls.");
@@ -38,11 +38,11 @@ mkdirSync(folder, { recursive: true });
 if (missing.length) {
   const client = sarvam();
   mkdirSync("checks/results/bulbul-words", { recursive: true });
-  await runBatch(missing, async ({ native, file }) => {
+  await runBatch(missing, async ({ spoken, file }) => {
     const cache = "checks/results/bulbul-words/" + file + ".json";
     const cached = existsSync(cache);
     const result = cached ? JSON.parse(readFileSync(cache, "utf8")) :
-      await client.textToSpeech.convert({ ...speech, text: native });
+      await client.textToSpeech.convert({ ...speech, text: spoken });
     const data = Buffer.from(result.audios?.[0] ?? "", "base64");
     if (!completeMP3(data)) throw new Error("Bulbul returned an invalid or incomplete MP3");
     if (!cached) writeFileSync(cache, JSON.stringify(result));

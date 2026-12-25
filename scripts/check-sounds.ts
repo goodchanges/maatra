@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { inventory, model, runBatch, sarvam, voice } from "./sound-tools.ts";
+import { inventory, model, runBatch, sarvam, spokenSpellings, voice } from "./sound-tools.ts";
 
 const params = { model: "saaras:v4", language_code: "kn-IN", mode: "verbatim" } as const;
 const folder = "checks/results/word-transcripts";
@@ -47,6 +47,10 @@ const exact = clips.length - rows.length;
 const report = `# Kannada word recordings
 
 Bulbul (\`${model}\`) read each word in Kannada (\`kn-IN\`) at normal pace with the voice \`${voice}\`. Saaras (\`${params.model}\`) transcribed each MP3 in \`${params.mode}\` mode.
+
+For two words we gave Bulbul a different spelling to guide its pronunciation. The printed spellings remain in the book and are used for comparison.
+
+${Array.from(spokenSpellings, ([printed, spoken]) => `- Printed ${printed}, spoken from ${spoken}`).join("\n")}
 
 **${exact} of ${clips.length} words matched** after removing spaces and punctuation from both sides. The remaining ${rows.length} recordings need a listener. A difference can come from either speech generation or recognition.
 

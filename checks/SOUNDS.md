@@ -2,6 +2,11 @@
 
 Bulbul (`bulbul:v4-flash`) read each word in Kannada (`kn-IN`) at normal pace with the voice `chaitra_kn_narration`. Saaras (`saaras:v4`) transcribed each MP3 in `verbatim` mode.
 
+For two words we gave Bulbul a different spelling to guide its pronunciation. The printed spellings remain in the book and are used for comparison.
+
+- Printed ಹೇಗೊ, spoken from ಹೇಗೋ
+- Printed ಬಿದ್ದವೊ, spoken from ಬಿದ್ದವೋ
+
 **333 of 410 words matched** after removing spaces and punctuation from both sides. The remaining 77 recordings need a listener. A difference can come from either speech generation or recognition.
 
 | Word | English spelling | What Saaras heard | Audio |
@@ -41,7 +46,7 @@ Bulbul (`bulbul:v4-flash`) read each word in Kannada (`kn-IN`) at normal pace wi
 | ಎಲಾ | elaa | ಕೆಲಾ | [MP3](../public/sounds/w-f2661f1980d3115ff0db.mp3) |
 | ಬೊಮ್ಮಯ | bommaya | ಬೊಮ್ಮಯ್ಯ | [MP3](../public/sounds/w-3e099fffd4690dcbd9da.mp3) |
 | ಎಂಬೀ | embee | ಎಂಬಿ | [MP3](../public/sounds/w-1b1146a9cfd6ceac3f60.mp3) |
-| ಬಿದ್ದವೊ | biddavo | ಬಿಡ್ ದ ವೋಟ್ | [MP3](../public/sounds/w-3e41194ba6d9d07bc898.mp3) |
+| ಬಿದ್ದವೊ | biddavo | ಬಿದ್ದವೋ | [MP3](../public/sounds/w-0b4243eb3a5f37c91ce6.mp3) |
 | ಇಲ್ಲವೊ | illavo | ಇಲ್ಲವೋ | [MP3](../public/sounds/w-1d38b23f2753c078b5f3.mp3) |
 | ಬಂದು | bandu | ಬಂಧು | [MP3](../public/sounds/w-6d590f6576110cb13377.mp3) |
 | ಬೊಮ್ಮಯ್ಯನ | bommayyana | ಬೊಮ್ಮಯ್ಯನಾ? | [MP3](../public/sounds/w-f1ad6b7ab9cd073450c5.mp3) |
@@ -57,7 +62,7 @@ Bulbul (`bulbul:v4-flash`) read each word in Kannada (`kn-IN`) at normal pace wi
 | ಚಾಳೀಸು | chaaleesu | ಚಾಳಿಸು | [MP3](../public/sounds/w-559f86a77a6a2b74fdb1.mp3) |
 | ದೇಯಿಗೂ | deyigoo | ದೇಯಿಗು | [MP3](../public/sounds/w-6bf27dafcab8ae99149c.mp3) |
 | ದೇಯಿಯ | deyiya | ದೇಯ | [MP3](../public/sounds/w-6015b493e9ebb1419aab.mp3) |
-| ಹೇಗೊ | hego | ಹೇ ಗುಡ್ | [MP3](../public/sounds/w-9ca141cd5bce9a49a90b.mp3) |
+| ಹೇಗೊ | hego | ಹೇಗೋ | [MP3](../public/sounds/w-f804123d73b6ae42448a.mp3) |
 | ಕೂಡಲೆ | koodale | ಕೂಡಲೇ | [MP3](../public/sounds/w-352c5d6a25d8dca72ee6.mp3) |
 | ಬೈದಿತಿಯು | baiditiyu | ವಿದಿತಿಯು | [MP3](../public/sounds/w-c2cd822adeea763d1d0d.mp3) |
 | ನೆನಸಿಕೊಂಡು | nenasikondu | ನೆನೆಸಿಕೊಂಡು | [MP3](../public/sounds/w-f9ef7f0ddf4e1c204667.mp3) |

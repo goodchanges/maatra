@@ -12,6 +12,13 @@ export const speech = {
   speech_sample_rate: 24000, output_audio_codec: "mp3",
 } as const;
 
+// Only Bulbul gets these long final vowels. Display, lookup and listening
+// checks all use the printed word.
+export const spokenSpellings = new Map([
+  ["ಹೇಗೊ", "ಹೇಗೋ"],
+  ["ಬಿದ್ದವೊ", "ಬಿದ್ದವೋ"],
+]);
+
 export function inventory() {
   const words = new Map<string, string>();
   for (const id of ["haavina-haadu", "koti-chennaya-1"]) {
@@ -21,9 +28,10 @@ export function inventory() {
     }
   }
   return [...words].map(([native, roman]) => {
-    const input = JSON.stringify({ ...speech, text: native });
+    const spoken = spokenSpellings.get(native) ?? native;
+    const input = JSON.stringify({ ...speech, text: spoken });
     const id = createHash("sha256").update(input).digest("hex").slice(0, 20);
-    return { native, roman, file: "w-" + id + ".mp3" };
+    return { native, roman, spoken, file: "w-" + id + ".mp3" };
   });
 }
 
