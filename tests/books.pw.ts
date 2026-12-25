@@ -83,6 +83,12 @@ async function onPage(page: Page, n: number, total: number) {
   if (n > 1) await expect(section(page)).toBeFocused();
 }
 
+async function skipPart(page: Page, n: number) {
+  if (![8, 16, 23, 29].includes(n)) return;
+  await expect(page.getByRole("heading", { name: "What happened so far?" })).toBeVisible();
+  await button(page, "Skip").tap();
+}
+
 async function proofToShelf(page: Page, keyboard: boolean) {
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(link(page, "Books")).toHaveCount(0);
@@ -140,6 +146,7 @@ for (const input of ["touch", "keyboard"]) {
         }
         if (keyboard) await page.keyboard.press(["ArrowRight", "Space", "Enter"][(n - 1) % 3]);
         else await keep(page).tap();
+        if (book === story) await skipPart(page, n);
       }
       const end = page.getByRole("heading", { level: 1 });
       await expect(end).toBeFocused();
@@ -209,6 +216,7 @@ test("a new reader can open the story directly and finish it", async ({ page }) 
     await page.clock.fastForward(1100);
     await checkLayout(page);
     await keep(page).tap();
+    await skipPart(page, n);
   }
   await expect(page.locator("main")).toContainText("You know 27 letters.");
   expect((await saved(page)).learned).toHaveLength(27);

@@ -47,6 +47,9 @@ const test = base.extend({
   },
 });
 
+// Give real playback a fresh browser, separate from offline proof sessions.
+test.use({ launchOptions: {} });
+
 async function openVerse(page: Page) {
   await page.goto("/read/haavina-haadu");
   await expect(page.getByText("Tap any word to hear it.")).toBeVisible();

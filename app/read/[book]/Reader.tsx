@@ -5,6 +5,7 @@ import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Playback } from "../../../components/MorphText";
 import ReadingStep from "../../../components/ReadingStep";
 import { progress, useProgress } from "../../../components/useProgress";
+import story from "../../../content/books/koti-chennaya-1.events.json";
 import { shapeSound, tokenize, type Token } from "../../../lib/akshara";
 import { newLetters } from "../../../lib/letters";
 import { coverage } from "../../../lib/order";
@@ -14,6 +15,7 @@ import { examples, splitWords } from "../../../lib/words";
 import type { Book } from "../../catalog";
 import common from "../../page.module.css";
 import styles from "./reader.module.css";
+import Retell from "./Retell";
 import { usePageAudio } from "./usePageAudio";
 
 function NewLetters({ shapes, known, tokens, playback }: {
@@ -68,7 +70,7 @@ type PageProps = {
   pages: Token[][];
   index: number;
   saved: Progress;
-  move: (index: number) => void;
+  move: (index: number, pendingPart?: number) => void;
   focus: boolean;
 };
 
@@ -102,8 +104,8 @@ function BookPage({ book, pages, index, saved, move, focus }: PageProps) {
       playback={playback}
       onLearn={onLearn}
       next={() => {
-        progress.finish(book.id, index, pages.length);
-        move(index + 1);
+        const pendingPart = progress.finish(book.id, index, pages.length);
+        move(index + 1, pendingPart);
       }}
       back={index > 0 ? () => move(index - 1) : undefined}
       header={
@@ -122,15 +124,38 @@ function BookPage({ book, pages, index, saved, move, focus }: PageProps) {
   );
 }
 
-export default function Reader({ book, nextStory }: { book: Book; nextStory?: string }) {
+type ReaderProps = { book: Book; nextStory?: string };
+
+export default function Reader(props: ReaderProps) {
   const saved = useProgress();
+  return saved && <ReadingSession {...props} saved={saved} />;
+}
+
+function ReadingSession({ book, nextStory, saved }: ReaderProps & { saved: Progress }) {
   const pages = useMemo(() => makePages(book.text, book.kind), [book]);
-  const [position, move] = useState<number | null>(null);
-  if (!saved) return null;
-  const index = position ?? bookmark(saved, book.id, pages.length)?.current ?? 0;
+  // Start from the bookmark once. Completing a check must save progress
+  // immediately while leaving the result on screen until the reader moves.
+  const [{ index, pendingPart, focus }, show] = useState(() => {
+    const mark = bookmark(saved, book.id, pages.length);
+    return { index: mark?.current ?? 0, pendingPart: mark?.pendingPart, focus: false };
+  });
+  function move(index: number, pendingPart?: number) {
+    show({ index, pendingPart, focus: true });
+  }
+
+  const part = story.parts.find((item) => item.part === pendingPart);
+  if (part) {
+    const complete = () => progress.completeRetelling(book.id, pages.length);
+    function leave(target: number) {
+      complete();
+      move(target);
+    }
+    return <Retell part={part} onComplete={complete}
+      onContinue={() => leave(part.pages[1])} onPage={(page) => leave(page - 1)} />;
+  }
   if (index === pages.length) return <End learned={saved.learned} nextStory={nextStory} />;
   return (
     <BookPage key={index} book={book} pages={pages} index={index} saved={saved}
-      move={move} focus={position !== null} />
+      move={move} focus={focus} />
   );
 }

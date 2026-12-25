@@ -15,5 +15,7 @@ export default defineConfig({
   webServer: {
     command: "npm run start -- --hostname 127.0.0.1 --port 3183",
     url: baseURL,
+    // Browser tests always use a stand-in, even if a local key is configured.
+    env: { RETELL: "off", SARVAM_API_KEY: "" },
   },
 });
