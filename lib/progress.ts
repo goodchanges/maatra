@@ -1,3 +1,4 @@
+import story from "../content/books/koti-chennaya-1.events.json";
 import { shapeSound } from "./akshara";
 
 const key = "maatra:v1";
@@ -6,9 +7,13 @@ export type BookId = (typeof bookIds)[number];
 
 // current is a zero-based index. The high-water marks count pages, so an
 // opened page can be revisited without implying that it was finished.
-type Position = { current: number; seen: number; finished: number };
+type Position = { current: number; seen: number; finished: number; pendingPart?: number };
 export type Progress = { learned: string[]; books: Partial<Record<BookId, Position>> };
 type StorageAccess = () => Pick<Storage, "getItem" | "setItem" | "removeItem">;
+
+function partEndingOn(id: BookId, page: number) {
+  if (id === "koti-chennaya-1") return story.parts.find((part) => part.pages[1] === page)?.part;
+}
 
 function empty(): Progress {
   return { learned: [], books: {} };
@@ -23,10 +28,13 @@ function read(access: StorageAccess): Progress {
       typeof s === "string" && shapeSound(s) !== undefined
     ))];
     for (const id of bookIds) {
-      const { current, seen, finished } = data.books[id] ?? {};
+      const { current, seen, finished, pendingPart } = data.books[id] ?? {};
       if ([current, seen, finished].every(Number.isSafeInteger) && current >= 0 &&
           current <= finished && finished <= seen && seen <= finished + 1) {
-        progress.books[id] = { current, seen, finished };
+        const saved: Position = { current, seen, finished };
+        if (pendingPart && pendingPart === partEndingOn(id, finished) && seen === finished &&
+            (current === finished || current === finished - 1)) saved.pendingPart = pendingPart;
+        progress.books[id] = saved;
       }
     }
     return progress;
@@ -95,11 +103,28 @@ export function createProgressStore(access: StorageAccess) {
     },
     finish(id: BookId, index: number, count: number) {
       const old = bookmark(getSnapshot(), id, count);
-      position(id, {
-        current: index + 1 === count ? 0 : index + 1,
-        seen: Math.max(old?.seen ?? 0, index + 1),
-        finished: Math.max(old?.finished ?? 0, index + 1),
-      });
+      const page = index + 1;
+      // Only a first crossing opens a retelling. Older bookmarks and rereads
+      // have already passed every boundary up to their finished page.
+      const pendingPart = page > (old?.finished ?? 0) ? partEndingOn(id, page) : undefined;
+      const next: Position = {
+        current: page === count ? 0 : page,
+        seen: Math.max(old?.seen ?? 0, page),
+        finished: Math.max(old?.finished ?? 0, page),
+      };
+      if (pendingPart) {
+        next.pendingPart = pendingPart;
+        // Keep the final page on the shelf until its retelling is resolved.
+        if (page === count) next.current = index;
+      }
+      position(id, next);
+      return pendingPart;
+    },
+    completeRetelling(id: BookId, count: number) {
+      const old = bookmark(getSnapshot(), id, count);
+      if (!old?.pendingPart) return;
+      const { seen, finished } = old;
+      position(id, { current: finished === count ? 0 : finished, seen, finished });
     },
     forget() { save(empty(), true); },
   };

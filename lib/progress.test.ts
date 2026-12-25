@@ -14,6 +14,60 @@ function memory(initial: string | null = null) {
   };
 }
 
+describe("story retellings", () => {
+  it("leaves each new part pending on reload until told or skipped, even at the end", () => {
+    const disk = memory();
+    const resume = () => createProgressStore(() => disk);
+    const ends = [8, 16, 23, 29];
+    const store = resume();
+    for (let page = 1; page <= 29; page++) {
+      store.open(story, page - 1, 29);
+      store.finish(story, page - 1, 29);
+      const saved = bookmark(resume().getSnapshot(), story, 29);
+      const part = ends.indexOf(page) + 1;
+      if (!part) {
+        expect(saved?.pendingPart).toBeUndefined();
+        continue;
+      }
+      expect(saved).toEqual({ current: Math.min(page, 28), seen: page, finished: page, pendingPart: part });
+      store.completeRetelling(story, 29);
+      const done = { current: page === 29 ? 0 : page, seen: page, finished: page };
+      expect(bookmark(resume().getSnapshot(), story, 29)).toEqual(done);
+      store.open(story, page - 2, 29);
+      store.finish(story, page - 2, 29);
+      store.open(story, page - 1, 29);
+      store.finish(story, page - 1, 29);
+      expect(bookmark(resume().getSnapshot(), story, 29)).toEqual(done);
+    }
+  });
+
+  it("resumes old page 9 bookmarks without interrupting the reader or a reread", () => {
+    const old = { current: 8, seen: 9, finished: 8 };
+    const disk = memory(JSON.stringify({ learned: [], books: { [story]: old } }));
+    const store = createProgressStore(() => disk);
+    expect(store.getSnapshot().books[story]).toEqual(old);
+    store.open(story, 7, 29);
+    store.finish(story, 7, 29);
+    expect(store.getSnapshot().books[story]).toEqual(old);
+  });
+
+  it("ignores misplaced part numbers, never interrupts the poem and forgets pending parts", () => {
+    const disk = memory(JSON.stringify({ learned: [], books: {
+      [story]: { current: 8, seen: 8, finished: 8, pendingPart: 3 },
+      [poem]: { current: 0, seen: 4, finished: 4, pendingPart: 1 },
+    } }));
+    const store = createProgressStore(() => disk);
+    expect(store.getSnapshot().books[story]).toEqual({ current: 8, seen: 8, finished: 8 });
+    expect(store.getSnapshot().books[poem]).toEqual({ current: 0, seen: 4, finished: 4 });
+    store.finish(story, 15, 29);
+    expect(store.getSnapshot().books[story]?.pendingPart).toBe(2);
+    store.forget();
+    expect(createProgressStore(() => disk).getSnapshot().books).toEqual({});
+    store.finish(story, 7, 29);
+    expect(store.getSnapshot().books[story]?.pendingPart).toBe(1);
+  });
+});
+
 describe("shared reading progress", () => {
   it("keeps the current page pending until its letters and visit can be saved together", () => {
     const disk = memory();
