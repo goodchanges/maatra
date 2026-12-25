@@ -19,6 +19,8 @@ async function checkLayout(page: Page) {
 async function activate(page: Page, name: string, keyboard: boolean) {
   const button = page.getByRole("button", { name, exact: true });
   await expect(button).toBeVisible();
+  // These are deliberate presses, after the new board controls have settled.
+  if (["Check", "I read it", "Not quite"].includes(name)) await page.waitForTimeout(510);
   if (!keyboard) return button.tap();
   for (let i = 0; i < 4; i++) {
     if (await button.evaluate((el) => el === document.activeElement)) break;
@@ -125,12 +127,11 @@ test("offers temporary help, respects control focus and supports going back", as
   await page.keyboard.press("Enter");
   await expect(hint).toHaveText("ja");
   if (process.env.SAVE_REVIEW) await page.screenshot({ path: "test-results/hint-" + page.viewportSize()!.width + ".png" });
-  await page.keyboard.press("ArrowRight");
   await expect(story).toHaveAttribute("data-scene", "1");
   await expect(hint).toHaveCount(0, { timeout: 3000 });
   await page.keyboard.press("Space");
   await expect(hint).toHaveText("ja");
-  await activate(page, "Keep reading", false);
+  await page.keyboard.press("ArrowRight");
   await expect(story).toHaveAttribute("data-scene", "2");
   await expect(buttons).toHaveCount(7);
   await buttons.nth(0).tap();
@@ -139,15 +140,20 @@ test("offers temporary help, respects control focus and supports going back", as
   await expect(hint).toHaveText("ya");
   await page.keyboard.press("ArrowLeft");
   await expect(story).toHaveAttribute("data-scene", "1");
+  await expect(buttons).toHaveCount(3);
   await activate(page, "Keep reading", false);
   await activate(page, "Back", false);
   await expect(story).toHaveAttribute("data-scene", "1");
 });
 
 test("counts each answer and starts a new attempt at zero", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
   await page.goto("/");
   for (const count of [4, 0, 1, 2]) {
     for (let i = 0; i < proof.scenes.length; i++) {
+      await page.clock.fastForward(1100);
+      await expect(page.getByRole("listitem")).toHaveCount(i + 1);
       await activate(page, "Keep reading", false);
     }
     for (let i = 0; i < proof.places.length; i++) {

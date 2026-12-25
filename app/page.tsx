@@ -1,19 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import MorphText from "../components/MorphText";
 import { places, scenes } from "../lib/proof";
 import styles from "./page.module.css";
 
-function Story({ index, move }: { index: number; move: (index: number) => void }) {
+function Story({ index, move, focusOnMount }: {
+  index: number;
+  move: (index: number) => void;
+  focusOnMount: boolean;
+}) {
+  const section = useRef<HTMLElement>(null);
   const [revealed, setRevealed] = useState(false);
   const { tokens, shape } = scenes[index];
   const learned = new Set(scenes.slice(0, index + Number(revealed)).map((s) => s.shape));
 
+  useLayoutEffect(() => {
+    if (focusOnMount) section.current?.focus();
+  }, [focusOnMount]);
+
   useEffect(() => {
+    if (revealed) return;
     const change = window.setTimeout(() => setRevealed(true), 1000);
     return () => window.clearTimeout(change);
-  }, []);
+  }, [revealed]);
+
+  const advance = useCallback(() => {
+    if (!revealed) {
+      setRevealed(true);
+      return;
+    }
+    // Follow the actual morph. Reduced motion has no running animations.
+    const animations = section.current?.getAnimations({ subtree: true });
+    if (animations?.some((a) => a.pending || a.playState === "running")) return;
+    move(index + 1);
+  }, [index, move, revealed]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -23,24 +44,24 @@ function Story({ index, move }: { index: number; move: (index: number) => void }
         move(index - 1);
         return;
       }
-      if (event.target instanceof HTMLElement && event.target.closest("button")) return;
-      if (["Enter", " ", "ArrowRight"].includes(event.key)) {
+      const onButton = event.target instanceof HTMLElement && event.target.closest("button");
+      if (event.key === "ArrowRight" || (!onButton && ["Enter", " "].includes(event.key))) {
         event.preventDefault();
-        move(index + 1);
+        advance();
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [index, move]);
+  }, [advance, index, move]);
 
   return (
-    <section data-scene={index + 1} aria-label={`Scene ${index + 1} of ${scenes.length}`}>
+    <section ref={section} tabIndex={-1} data-scene={index + 1} aria-label={`Scene ${index + 1} of ${scenes.length}`}>
       {index === 0 && (
         <p className={styles.intro}>Read this out loud in your head. Keep going when the letters change.</p>
       )}
       <MorphText tokens={tokens} learned={learned} introducing={shape} />
       <div className={styles.actions}>
-        <button className={styles.primary} onClick={() => move(index + 1)}>Keep reading</button>
+        <button className={styles.primary} onClick={advance}>Keep reading</button>
         {index > 0 && <button className={styles.quiet} onClick={() => move(index - 1)}>Back</button>}
       </div>
       <ul className={styles.gained} aria-label="Letters gained" lang="kn">
@@ -78,7 +99,23 @@ function Stations({ restart }: { restart: () => void }) {
   const [count, setCount] = useState(0);
   const [checked, setChecked] = useState(false);
 
+  const heading = useRef<HTMLHeadingElement>(null);
+  const readButton = useRef<HTMLButtonElement>(null);
+  const acceptAfter = useRef(0);
+
+  useLayoutEffect(() => {
+    // A second tap at the same coordinates can hit a newly mounted button.
+    acceptAfter.current = performance.now() + 500;
+    if (checked) readButton.current?.focus();
+    else heading.current?.focus();
+  }, [index, checked]);
+
+  function check() {
+    if (performance.now() >= acceptAfter.current) setChecked(true);
+  }
+
   function answer(read: boolean) {
+    if (performance.now() < acceptAfter.current) return;
     if (read) setCount(count + 1);
     setChecked(false);
     setIndex(index + 1);
@@ -87,7 +124,7 @@ function Stations({ restart }: { restart: () => void }) {
   if (index === places.length) {
     return (
       <section className={styles.finish}>
-        <h1>{result(count)}</h1>
+        <h1 ref={heading} tabIndex={-1}>{result(count)}</h1>
         <div className={styles.boards}>
           {places.map((place) => <Board place={place} revealed key={place.native} />)}
         </div>
@@ -98,16 +135,16 @@ function Stations({ restart }: { restart: () => void }) {
 
   return (
     <section className={styles.challenge}>
-      <h1>These are real places in and around Bengaluru. What does this one say?</h1>
+      <h1 ref={heading} tabIndex={-1}>These are real places in and around Bengaluru. What does this one say?</h1>
       <Board key={index} place={places[index]} revealed={checked} />
       <div className={styles.actions}>
         {checked ? (
           <>
-            <button className={styles.primary} onClick={() => answer(true)}>I read it</button>
+            <button ref={readButton} className={styles.primary} onClick={() => answer(true)}>I read it</button>
             <button className={styles.quiet} onClick={() => answer(false)}>Not quite</button>
           </>
         ) : (
-          <button className={styles.primary} onClick={() => setChecked(true)}>Check</button>
+          <button className={styles.primary} onClick={check}>Check</button>
         )}
       </div>
     </section>
@@ -115,11 +152,13 @@ function Stations({ restart }: { restart: () => void }) {
 }
 
 export default function Page() {
-  const [scene, setScene] = useState(0);
+  // A return to scene 1 should receive focus, unlike the initial page load.
+  const [position, setScene] = useState<number | null>(null);
+  const scene = position ?? 0;
   return (
     <main className={styles.reader}>
       {scene < scenes.length
-        ? <Story key={scene} index={scene} move={setScene} />
+        ? <Story key={scene} index={scene} move={setScene} focusOnMount={position !== null} />
         : <Stations restart={() => setScene(0)} />}
     </main>
   );

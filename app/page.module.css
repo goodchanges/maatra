@@ -25,6 +25,10 @@
   min-width: 0;
 }
 
+.reader [tabindex="-1"]:focus {
+  outline: none;
+}
+
 .intro {
   margin: 0 0 clamp(28px, 4vh, 44px);
   font: 400 clamp(17px, 1.7vw, 20px)/1.4 var(--controls), sans-serif;
