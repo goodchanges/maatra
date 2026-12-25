@@ -138,7 +138,10 @@ async function submit(page: Page, book: Book, n: number, heard: boolean[] | "sil
   // MediaRecorder needs real samples even when the page clock is virtual.
   await page.waitForTimeout(200);
   if (auto) await page.clock.fastForward(12_000);
-  else await button(page, "Done").tap();
+  else {
+    await page.clock.fastForward(500);
+    await button(page, "Done").tap();
+  }
   await expect(controls(page)).toContainText("Listening…");
   await expect(controls(page).getByRole("button")).toHaveCount(0);
   expect(await page.evaluate(() => window.aloud.tracks.every(t => t.readyState === "ended"))).toBe(true);
@@ -307,6 +310,41 @@ test("shelf requires completion, three eligible lines retain their book numbers,
   await current(page, 2);
 });
 
+for (const delay of [100, 400]) {
+  test("Done ignores a second press at " + delay + " ms on the first try and on retry", async ({ page }, info) => {
+    await seed(page, lines[poem].flatMap(shapes));
+    await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 1000));
+    await page.goto(path(poem));
+    await current(page, 1);
+    const done = button(page, "Done");
+    for (const [attempt, action] of [ready, "Try again"].entries()) {
+      const box = (await button(page, action).boundingBox())!;
+      const x = box.x + 20;
+      const y = box.y + box.height / 2;
+      const press = () => info.project.name === "phone" ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
+      await press();
+      await expect(done).toBeVisible();
+      await page.clock.fastForward(delay);
+      expect(await done.evaluate((el, [x, y]) => document.elementFromPoint(x, y) === el, [x, y])).toBe(true);
+      await press();
+      expect(await page.evaluate(() => window.aloud.tracks.at(-1)?.readyState)).toBe("live");
+
+      await page.clock.fastForward(499 - delay);
+      await done.press("Enter");
+      await done.press("Space");
+      expect(await page.evaluate(() => ({
+        calls: window.aloud.calls, sent: window.aloud.uploads.length, track: window.aloud.tracks.at(-1)?.readyState,
+      }))).toEqual({ calls: attempt + 1, sent: attempt, track: "live" });
+      await page.route("**/api/aloud", route => route.fulfill({ json: { heard: [attempt === 1] } }), { times: 1 });
+      await page.waitForTimeout(200); // Gather real samples while the page clock stays at 499 ms.
+      await page.clock.fastForward(1);
+      await press();
+      await expect(controls(page)).toContainText(attempt ? "You read it." : "We didn't catch that.");
+      expect(await page.evaluate(() => window.aloud.uploads.length)).toBe(attempt + 1);
+    }
+  });
+}
+
 test("a double tap cannot skip a line or open the microphone", async ({ page }) => {
   await seed(page, lines[poem].flatMap(shapes), { [poem]: { current: 0, seen: 4, finished: 4 } });
   await page.goto("/books");
@@ -341,6 +379,7 @@ test("leaving stops a recording and cancels a pending check", async ({ page }) =
         await route.fulfill({ json: { heard: [true] } });
       }, { times: 1 });
       await page.waitForTimeout(200);
+      await page.clock.fastForward(500);
       await button(page, "Done").tap();
       await expect(controls(page)).toContainText("Listening…");
     }

@@ -87,7 +87,12 @@ export function useReadingVoice(book: BookId, line: number, lit: boolean[], onHe
     try {
       const stop = await record(attempt.signal, setSeconds, (audio) => check(attempt, audio), denied, 12);
       if (stop && !attempt.signal.aborted) {
-        done.current = stop;
+        // A second press can land on Done as soon as permission is granted.
+        // Only guard manual stops. The timer and cancellation still stop immediately.
+        const started = performance.now();
+        done.current = () => {
+          if (performance.now() - started >= 500) stop();
+        };
         setStatus("recording");
       }
     } catch {
