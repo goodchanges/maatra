@@ -129,3 +129,12 @@ export function render(tokens: Token[], learned: ReadonlySet<string>): string {
     return isReadable(syllable, learned) ? syllable.native : syllable.roman;
   }).join("");
 }
+
+export function shapeSound(shape: string): string | undefined {
+  if (Object.hasOwn(signs, shape)) return signs[shape];
+  if (shape === anusvara) return "m";
+  if (shape === visarga) return "h";
+  if (shape === virama) return "no vowel";
+  const [token] = tokenize(shape);
+  if (token?.type === "syllable" && token.syllable.shapes[0] === shape) return token.syllable.roman;
+}
