@@ -37,3 +37,52 @@ it("counts extra syllables inside a word and cannot reuse a spoken word twice", 
   expect(matchWords(word, split.replace(" ", " ಥ "))).toEqual([false]);
   expect(matchWords(word + " " + word, word).filter(Boolean)).toHaveLength(1);
 });
+
+const allLines = Object.values(lines).flat().map((line) => line.split(" "));
+
+function checkDecisions() {
+  let decisions = 0;
+  const errors: string[] = [];
+  function check(printed: string[], spoken: string[], expected: boolean[]) {
+    const heard = matchWords(printed.join(" "), spoken.join(" "));
+    expect(heard).toHaveLength(expected.length);
+    for (const [index, lit] of expected.entries()) {
+      decisions++;
+      if (heard[index] !== lit) errors.push(`${spoken.join(" ")} → ${printed[index]} should be ${lit ? "lit" : "dark"}`);
+    }
+  }
+  return {
+    check,
+    verify(total: number) {
+      expect(decisions).toBe(total);
+      expect(errors, `${errors.length} wrong out of ${decisions} decisions`).toEqual([]);
+    },
+  };
+}
+
+it("lights exactly the words read in every consecutive run of each line", () => {
+  const { check, verify } = checkDecisions();
+  for (const words of allLines) {
+    for (let start = 0; start < words.length; start++) {
+      for (let end = start + 1; end <= words.length; end++) {
+        check(words, words.slice(start, end), words.map((_, i) => i >= start && i < end));
+      }
+    }
+  }
+  verify(233);
+});
+
+it("leaves just the replaced word dark for every replacement from another line", () => {
+  const { check, verify } = checkDecisions();
+  const allWords = new Set(allLines.flat());
+  for (const words of allLines) {
+    for (const replacement of allWords) {
+      if (words.includes(replacement)) continue;
+      for (let index = 0; index < words.length; index++) {
+        const spoken = words.map((word, i) => i === index ? replacement : word);
+        check(words, spoken, words.map((_, i) => i !== index));
+      }
+    }
+  }
+  verify(1734);
+});

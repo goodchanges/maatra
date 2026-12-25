@@ -21,53 +21,56 @@ function sounds(text: string) {
   });
 }
 
+type Alignment = {
+  cost: number;
+  lit: number;
+  wordCost: number;
+  heard: boolean[];
+};
+
+function charge(path: Alignment, amount: number): Alignment {
+  return { ...path, cost: path.cost + amount, wordCost: path.wordCost + amount };
+}
+
+// Only one word is in progress. It can recover at most one light, so a
+// lead in completed words cannot be overtaken before the next boundary.
+function best(a: Alignment, b: Alignment) {
+  if (a.cost !== b.cost) return a.cost < b.cost ? a : b;
+  if (a.lit !== b.lit) return a.lit > b.lit ? a : b;
+  return a.wordCost <= b.wordCost ? a : b;
+}
+
 export function matchWords(line: string, heard: string): boolean[] {
   const words = line.trim().split(/\s+/u).filter(Boolean).map(sounds);
-  const printed = words.flatMap((word, index) => word.map((sound) => ({ ...sound, index })));
   const spoken = sounds(heard);
-  const n = printed.length;
-  const m = spoken.length;
 
-  // Minimum cost of aligning each pair of prefixes, in hundredths.
-  // Skipping speech costs 0.01 at a word boundary and 1 inside a word.
-  const cost = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
-  const extra = (i: number) => printed[i - 1].index === printed[i]?.index ? 100 : 1;
-  function change(i: number, j: number) {
-    const a = printed[i - 1];
-    const b = spoken[j - 1];
-    if (a.consonants !== b.consonants) return 100;
-    return a.vowel === b.vowel ? 0 : 50;
-  }
-  for (let j = 1; j <= m; j++) cost[0][j] = j;
-  for (let i = 1; i <= n; i++) {
-    cost[i][0] = i * 100;
-    for (let j = 1; j <= m; j++) {
-      cost[i][j] = Math.min(
-        cost[i - 1][j - 1] + change(i, j),
-        cost[i - 1][j] + 100,
-        cost[i][j - 1] + extra(i),
-      );
-    }
-  }
+  // Each row aligns a printed prefix with every spoken prefix. Costs are
+  // in hundredths. Extra speech before, between or after words costs 0.01
+  // per syllable toward the alignment only.
+  let row: Alignment[] = Array.from({ length: spoken.length + 1 }, (_, j) =>
+    ({ cost: j, lit: 0, wordCost: 0, heard: [] }));
 
-  // Walk one best alignment back. Speech outside words breaks ties in the
-  // alignment but is never charged to a neighbouring word.
-  const errors = words.map(() => 0);
-  let i = n;
-  let j = m;
-  while (i > 0) {
-    const word = printed[i - 1].index;
-    if (j && cost[i][j] === cost[i - 1][j - 1] + change(i, j)) {
-      errors[word] += change(i, j);
-      i--;
-      j--;
-    } else if (cost[i][j] === cost[i - 1][j] + 100) {
-      errors[word] += 100;
-      i--;
-    } else {
-      if (extra(i) === 100) errors[word] += 100;
-      j--;
+  for (const word of words) {
+    for (const [index, printed] of word.entries()) {
+      const boundary = index === word.length - 1;
+      const next = [charge(row[0], 100)];
+      for (let j = 1; j <= spoken.length; j++) {
+        const sound = spoken[j - 1];
+        const difference = printed.consonants !== sound.consonants ? 100 :
+          printed.vowel !== sound.vowel ? 50 : 0;
+        const paired = charge(row[j - 1], difference);
+        const missing = charge(row[j], 100);
+        const left = next[j - 1];
+        const extra = boundary ? { ...left, cost: left.cost + 1 } : charge(left, 100);
+        next.push(best(best(paired, missing), extra));
+      }
+      row = next;
     }
+
+    row = row.map(({ cost, lit, wordCost, heard }) => {
+      const matched = word.length > 0 && wordCost * 5 <= word.length * 100;
+      return { cost, lit: lit + Number(matched), wordCost: 0, heard: [...heard, matched] };
+    });
   }
-  return words.map((word, index) => word.length > 0 && errors[index] * 5 <= word.length * 100);
+  return row[spoken.length].heard;
 }
