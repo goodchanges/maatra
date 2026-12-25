@@ -63,10 +63,14 @@ async function opening() {
   const paragraphs = text.trim().split(/\r?\n\r?\n/);
   const start = paragraphs.findIndex((p) => p.startsWith("ಬಹುಕಾಲದ ಹಿಂದೆ"));
   if (start < 0) throw new Error("Missing opening paragraph of Koti Chennaya");
-  const excerpt = paragraphs.slice(start, start + 10);
-  const story = excerpt.join("\n\n");
-  if (excerpt.length !== 10 || !story.endsWith("ಬಿನ್ನಯಸಿದಳು,") || story.split(/\s+/u).length !== 509) {
-    throw new Error("Unexpected Koti Chennaya excerpt. Expected 10 paragraphs and 509 words.");
+  const ending = "ಎಂಬವನು ಒಬ್ಬನಾಗಿದ್ದನು.";
+  const opening = paragraphs.slice(start).join("\n\n");
+  const end = opening.indexOf(ending);
+  if (end < 0) throw new Error("Missing closing sentence of the Koti Chennaya excerpt");
+  const story = opening.slice(0, end + ending.length);
+  const words = story.split(/\s+/u).filter((word) => /\p{L}/u.test(word));
+  if (story.split("\n\n").length !== 10 || words.length !== 483) {
+    throw new Error("Unexpected Koti Chennaya excerpt. Expected 10 paragraphs and 483 words.");
   }
   return story;
 }
@@ -77,4 +81,4 @@ await mkdir(books, { recursive: true });
 await writeFile(new URL("haavina-haadu.txt", books), poem + "\n");
 await writeFile(new URL("koti-chennaya-1.txt", books), story + "\n");
 console.log(`The snake song: 4 verses, 16 lines from revision ${revision} fetched on ${new Date().toISOString()}.`);
-console.log("Koti Chennaya: 10 paragraphs, 509 words from the local text.");
+console.log("Koti Chennaya: 10 paragraphs, 483 words from the local text.");

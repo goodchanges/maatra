@@ -20,11 +20,13 @@ describe("book pages", () => {
     for (const page of pages) expect(native(page).split("\n")).toHaveLength(4);
   });
 
-  it("keeps paragraphs separate and all 509 words in order within the roman limit", () => {
+  it("keeps paragraphs separate and all 483 words in order within the roman limit", () => {
     const pages = makePages(story, "story");
-    expect(pages).toHaveLength(30);
+    expect(pages).toHaveLength(29);
     const words = pages.map(native).join(" ").split(/\s+/);
-    expect(words).toHaveLength(509);
+    // The source has a standalone hyphen. Keep it in the round trip below.
+    expect(words.filter((word) => /\p{L}/u.test(word))).toHaveLength(483);
+    expect(story.endsWith("ಎಂಬವನು ಒಬ್ಬನಾಗಿದ್ದನು.")).toBe(true);
     expect(words).toEqual(story.split(/\s+/));
     const paragraphs = story.split(/\r?\n\r?\n/);
     expect(paragraphs).toHaveLength(10);
@@ -104,6 +106,6 @@ it("applies the core rule on every page for all three starting sets", () => {
   walk(story, "story", proof);
   const after = walk(story, "story", verses.learned);
   const direct = walk(story, "story", []);
-  expect([after.percents[0], after.percents[29], after.learned.length]).toEqual([64, 88, 33]);
-  expect([direct.percents[0], direct.percents[29], direct.learned.length]).toEqual([9, 85, 27]);
+  expect([after.percents[0], after.percents[28], after.learned.length]).toEqual([64, 90, 33]);
+  expect([direct.percents[0], direct.percents[28], direct.learned.length]).toEqual([9, 79, 27]);
 });

@@ -120,7 +120,7 @@ for (const input of ["touch", "keyboard"]) {
     await activate(page, bookLink(page, poem), keyboard);
 
     for (const book of [poem, story]) {
-      const length = book === poem ? 4 : 30;
+      const length = book === poem ? 4 : 29;
       for (let n = 1; n <= length; n++) {
         await onPage(page, n, length);
         await checkLayout(page);
@@ -130,7 +130,7 @@ for (const input of ["touch", "keyboard"]) {
           await expect(newLetters(page)).toBeVisible();
           await expect(section(page).locator("[data-fresh]").first()).toBeVisible();
           if (!keyboard) await snapshot(page, "poem-" + n);
-        } else if (!keyboard && [1, 10, 30].includes(n)) {
+        } else if (!keyboard && [1, 10, 29].includes(n)) {
           await snapshot(page, "story-" + n);
         }
         if (keyboard && book === story && n === 3) {
@@ -203,8 +203,8 @@ test("a new reader can open the story directly and finish it", async ({ page }) 
   );
   await snapshot(page, "books-new");
   await bookLink(page, story).tap();
-  for (let n = 1; n <= 30; n++) {
-    await onPage(page, n, 30);
+  for (let n = 1; n <= 29; n++) {
+    await onPage(page, n, 29);
     await checkLayout(page);
     await page.clock.fastForward(1100);
     await checkLayout(page);
@@ -289,7 +289,7 @@ for (const problem of ["malformed JSON", "invalid progress", "blocked storage"])
     await expect(keep(page)).toBeVisible();
     await page.goto("/books");
     await expect(link(page, invitation)).toBeVisible();
-    for (const [book, length] of [[poem, 4], [story, 30]] as const) {
+    for (const [book, length] of [[poem, 4], [story, 29]] as const) {
       await page.goto("/read/" + book);
       await onPage(page, 1, length);
       await page.clock.fastForward(1100);

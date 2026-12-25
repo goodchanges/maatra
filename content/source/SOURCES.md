@@ -31,6 +31,6 @@ Maatra extracted the four verses under the heading `೨೨. ಹಾವಿನ ಹ�
 
 # Reader texts
 
-Run `npm run build:books` to rebuild both extracts in `content/books/`. The script fetches the pinned poem revision and takes the opening ten paragraphs (509 words) of the story from the local `koti-chennaya.txt`.
+Run `npm run build:books` to rebuild both extracts in `content/books/`. The script fetches the pinned poem revision and takes the opening of the story from the local `koti-chennaya.txt`. The excerpt ends in the tenth paragraph at the first `ಎಂಬವನು ಒಬ್ಬನಾಗಿದ್ದನು.` and contains 483 words. A standalone hyphen remains in the source text and is excluded from the word count.
 
 A fluent Kannada reader has not yet checked either extract for Maatra.
