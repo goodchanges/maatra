@@ -7,7 +7,7 @@ import styles from "./MorphText.module.css";
 type Props = {
   tokens: Token[];
   learned: ReadonlySet<string>;
-  introducing?: string;
+  introducing: string[];
 };
 
 // Keep punctuation with its word, including quotes before the first syllable.
@@ -71,9 +71,9 @@ export default function MorphText({ tokens, learned, introducing }: Props) {
 
   const before = new Set(learned);
   const after = new Set(learned);
-  if (introducing) {
-    before.delete(introducing);
-    after.add(introducing);
+  for (const shape of introducing) {
+    before.delete(shape);
+    after.add(shape);
   }
 
   return (

@@ -1,79 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import MorphText from "../components/MorphText";
+import Link from "next/link";
+import { useLayoutEffect, useRef, useState } from "react";
+import ReadingStep from "../components/ReadingStep";
+import { useProgress } from "../components/useProgress";
 import { places, scenes } from "../lib/proof";
 import styles from "./page.module.css";
-
-function Story({ index, move, focusOnMount }: {
-  index: number;
-  move: (index: number) => void;
-  focusOnMount: boolean;
-}) {
-  const section = useRef<HTMLElement>(null);
-  const [revealed, setRevealed] = useState(false);
-  const { tokens, shape } = scenes[index];
-  const learned = new Set(scenes.slice(0, index + Number(revealed)).map((s) => s.shape));
-
-  useLayoutEffect(() => {
-    if (focusOnMount) section.current?.focus();
-  }, [focusOnMount]);
-
-  useEffect(() => {
-    if (revealed) return;
-    const change = window.setTimeout(() => setRevealed(true), 1000);
-    return () => window.clearTimeout(change);
-  }, [revealed]);
-
-  const advance = useCallback(() => {
-    if (!revealed) {
-      setRevealed(true);
-      return;
-    }
-    // Follow the actual morph. Reduced motion has no running animations.
-    const animations = section.current?.getAnimations({ subtree: true });
-    if (animations?.some((a) => a.pending || a.playState === "running")) return;
-    move(index + 1);
-  }, [index, move, revealed]);
-
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
-      if (event.key === "ArrowLeft" && index > 0) {
-        event.preventDefault();
-        move(index - 1);
-        return;
-      }
-      const onButton = event.target instanceof HTMLElement && event.target.closest("button");
-      if (event.key === "ArrowRight" || (!onButton && ["Enter", " "].includes(event.key))) {
-        event.preventDefault();
-        advance();
-      }
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [advance, index, move]);
-
-  return (
-    <section ref={section} tabIndex={-1} data-scene={index + 1} aria-label={`Scene ${index + 1} of ${scenes.length}`}>
-      {index === 0 && (
-        <p className={styles.intro}>Read this out loud in your head. Keep going when the letters change.</p>
-      )}
-      <MorphText tokens={tokens} learned={learned} introducing={shape} />
-      <div className={styles.actions}>
-        <button className={styles.primary} onClick={advance}>Keep reading</button>
-        {index > 0 && <button className={styles.quiet} onClick={() => move(index - 1)}>Back</button>}
-      </div>
-      <ul className={styles.gained} aria-label="Letters gained" lang="kn">
-        {[...learned].map((letter) => (
-          <li key={letter} className={letter === shape ? styles.newLetter : undefined}>
-            {/^\p{M}/u.test(letter) ? "◌" + letter : letter}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 function Board({ place, revealed }: { place: (typeof places)[number]; revealed: boolean }) {
   return (
@@ -128,7 +60,10 @@ function Stations({ restart }: { restart: () => void }) {
         <div className={styles.boards}>
           {places.map((place) => <Board place={place} revealed key={place.native} />)}
         </div>
-        <button className={styles.primary} onClick={restart}>Start again</button>
+        <div className={styles.actions}>
+          <Link className={styles.primary} prefetch={false} href="/books">Read a Kannada book</Link>
+          <button className={styles.quiet} onClick={restart}>Start again</button>
+        </div>
       </section>
     );
   }
@@ -151,15 +86,49 @@ function Stations({ restart }: { restart: () => void }) {
   );
 }
 
-export default function Page() {
-  // A return to scene 1 should receive focus, unlike the initial page load.
+function Proof({ returning }: { returning: boolean }) {
   const [position, setScene] = useState<number | null>(null);
-  const scene = position ?? 0;
+  const index = position ?? 0;
+  // Keep scene 1 still when its first letter is added to storage.
+  const [showBooks] = useState(returning);
+
+  if (index === scenes.length) return <Stations restart={() => setScene(0)} />;
+  const { tokens, shape } = scenes[index];
+  return (
+    <ReadingStep
+      key={index}
+      scene={index + 1}
+      label={`Scene ${index + 1} of ${scenes.length}`}
+      focus={position !== null}
+      tokens={tokens}
+      learned={scenes.slice(0, index).map((s) => s.shape)}
+      introducing={[shape]}
+      next={() => setScene(index + 1)}
+      back={index > 0 ? () => setScene(index - 1) : undefined}
+      header={index === 0 && (
+        <p className={styles.intro}>Read this out loud in your head. Keep going when the letters change.</p>
+      )}
+      extraAction={index === 0 && (showBooks || position !== null) && (
+        <Link className={styles.quiet} href="/books" prefetch={false}>Books</Link>
+      )}
+      footer={(known) => (
+        <ul className={styles.gained} aria-label="Letters gained" lang="kn">
+          {[...known].map((letter) => (
+            <li key={letter} className={letter === shape ? styles.newLetter : undefined}>
+              {/^\p{M}/u.test(letter) ? "◌" + letter : letter}
+            </li>
+          ))}
+        </ul>
+      )}
+    />
+  );
+}
+
+export default function Page() {
+  const saved = useProgress();
   return (
     <main className={styles.reader}>
-      {scene < scenes.length
-        ? <Story key={scene} index={scene} move={setScene} focusOnMount={position !== null} />
-        : <Stations restart={() => setScene(0)} />}
+      {saved && <Proof returning={saved.learned.length > 0} />}
     </main>
   );
 }

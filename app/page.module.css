@@ -45,6 +45,10 @@
 
 .primary,
 .quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   min-height: 52px;
   min-width: 44px;
   padding: 14px 28px 12px;
