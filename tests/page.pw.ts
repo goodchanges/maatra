@@ -84,8 +84,39 @@ async function sidewaysPhoto(page: Page) {
 
 declare global {
   interface Window {
+    inspectPhoto: typeof createImageBitmap;
+    photoUrls: string[];
+    releasedUrls: string[];
+    finishDecode?: () => void;
     upload: { file: File; signal?: AbortSignal | null; count: number };
   }
+}
+
+async function olderPhone(page: Page) {
+  await page.addInitScript(() => {
+    // Keep the native decoder only for inspecting the outgoing JPEG in the test.
+    window.inspectPhoto = window.createImageBitmap.bind(window);
+    window.createImageBitmap = () => { throw new Error("Unsupported bitmap options"); };
+    window.photoUrls = [];
+    window.releasedUrls = [];
+    const create = URL.createObjectURL;
+    const revoke = URL.revokeObjectURL;
+    URL.createObjectURL = blob => {
+      const url = create(blob);
+      if (blob instanceof Blob && blob.type.startsWith("image/")) window.photoUrls.push(url);
+      return url;
+    };
+    URL.revokeObjectURL = url => {
+      if (window.photoUrls.includes(url)) window.releasedUrls.push(url);
+      revoke(url);
+    };
+  });
+}
+
+async function released(page: Page, count: number) {
+  const { opened, closed } = await page.evaluate(() => ({ opened: window.photoUrls, closed: window.releasedUrls }));
+  expect(opened).toHaveLength(count);
+  expect(closed).toEqual(opened);
 }
 
 async function watchUpload(page: Page) {
@@ -106,6 +137,7 @@ async function watchUpload(page: Page) {
 
 test("uploads an upright JPEG without EXIF, reloads, learns more in the poem and removes the page", async ({ page }) => {
   await learned(page, data.letters.nine);
+  await olderPhone(page);
   await watchUpload(page);
   const gate = Promise.withResolvers<void>();
   await page.route("**/api/page", async route => {
@@ -127,11 +159,12 @@ test("uploads an upright JPEG without EXIF, reloads, learns more in the poem and
   await expect(button(page, choose)).toBeDisabled();
   await expect(button(page, sample)).toBeDisabled();
   await expect.poll(() => page.evaluate(() => window.upload?.count)).toBe(1);
+  await released(page, 1);
   const upload = await page.evaluate(async () => {
     const file = window.upload.file;
     const bytes = new Uint8Array(await file.arrayBuffer());
     const jpeg = new TextDecoder().decode(bytes);
-    const image = await createImageBitmap(file);
+    const image = await window.inspectPhoto(file);
     const c = document.createElement("canvas");
     c.width = 1;
     c.height = 2;
@@ -220,6 +253,7 @@ test("sample uses the same route, ignores a second press and is cleared by Forge
 });
 
 test("announces all three problems and keeps both actions usable", async ({ page }) => {
+  await olderPhone(page);
   await page.goto("/page");
   await expect(heading(page, title)).toBeFocused();
   const scanProblems = [
@@ -240,6 +274,7 @@ test("announces all three problems and keeps both actions usable", async ({ page
     name: "broken.jpg", mimeType: "image/jpeg", buffer: Buffer.from("broken"),
   });
   await expect(status(page)).toHaveText("We couldn't open that file. Try a photo.");
+  await released(page, 3);
   await expect(button(page, choose)).toBeEnabled();
   await expect(button(page, sample)).toBeEnabled();
   expect(await page.evaluate(() => localStorage.getItem("maatra:page"))).toBeNull();
@@ -268,6 +303,29 @@ test("with storage blocked, text is literal and readable at 320 px without knowi
   await ready(page);
   await button(page, "Remove this page").tap();
   await expect(heading(page, title)).toBeFocused();
+});
+
+test("leaving during decode releases the photo immediately and prevents an upload", async ({ page }) => {
+  await olderPhone(page);
+  await watchUpload(page);
+  await page.addInitScript(() => {
+    HTMLImageElement.prototype.decode = () => new Promise<void>(resolve => { window.finishDecode = resolve; });
+  });
+  await page.goto("/page");
+  await expect(heading(page, title)).toBeFocused();
+  await ready(page);
+  await page.locator("input[type=file]").setInputFiles({
+    name: "private.jpg", mimeType: "image/jpeg", buffer: await sidewaysPhoto(page),
+  });
+  await expect.poll(() => page.evaluate(() => !!window.finishDecode)).toBe(true);
+  await link(page, "Books").tap();
+  await expect(link(page, invitation)).toBeVisible();
+  await released(page, 1);
+  await page.evaluate(() => window.finishDecode!());
+  await ready(page);
+  await released(page, 1);
+  expect(await page.evaluate(() => window.upload)).toBeUndefined();
+  expect(await page.evaluate(() => localStorage.getItem("maatra:page"))).toBeNull();
 });
 
 test("leaving the screen cancels the pending upload without saving a late answer", async ({ page }) => {

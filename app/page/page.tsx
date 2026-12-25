@@ -72,7 +72,7 @@ function Start() {
         if (!sample.ok) throw new Error("Sample unavailable");
         photo = await sample.blob();
       }
-      const jpeg = await preparePhoto(photo);
+      const jpeg = await preparePhoto(photo, signal);
       signal.throwIfAborted();
       if (!jpeg) {
         setMessage("We couldn't open that file. Try a photo.");
