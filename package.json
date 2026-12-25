@@ -12,7 +12,8 @@
     "test": "vitest run",
     "fetch-text": "node scripts/fetch-text.ts",
     "coverage": "node scripts/coverage.ts",
-    "test:e2e": "npm run build && playwright test"
+    "test:e2e": "npm run build && playwright test",
+    "check:sarvam": "node --env-file-if-exists=.env.local scripts/check-sarvam.ts"
   },
   "dependencies": {
     "next": "^16.5.3",
