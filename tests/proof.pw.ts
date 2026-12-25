@@ -20,7 +20,7 @@ async function activate(page: Page, name: string, keyboard: boolean) {
   const button = page.getByRole("button", { name, exact: true });
   await expect(button).toBeVisible();
   // These are deliberate presses, after the new board controls have settled.
-  if (["Check", "I read it", "Not quite"].includes(name)) await page.waitForTimeout(510);
+  if (["Check", "I read it", "Not quite"].includes(name)) await page.clock.fastForward(510);
   if (!keyboard) return button.tap();
   for (let i = 0; i < 4; i++) {
     if (await button.evaluate((el) => el === document.activeElement)) break;
@@ -37,6 +37,7 @@ for (const input of ["touch", "keyboard"]) {
     const errors: string[] = [];
     context.on("request", (request) => requests.push(request.url()));
     page.on("pageerror", (error) => errors.push(error.message));
+    await page.clock.install();
     await page.goto("/");
     const atLoad = requests.length;
     await context.setOffline(true);
@@ -63,6 +64,7 @@ for (const input of ["touch", "keyboard"]) {
       if (scene === 1) {
         expect(await words.allTextContents()).toEqual(["Raja.", "Raja", "Raja"]);
       }
+      await page.clock.fastForward(1100);
       await expect(letters).toHaveCount(scene);
       await expect(story.locator("[data-fresh]").first()).toBeVisible();
       expect(await positions()).toEqual(initial);
@@ -116,10 +118,12 @@ for (const input of ["touch", "keyboard"]) {
 
 test("offers temporary help, respects control focus and supports going back", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
   await page.goto("/");
   const story = page.locator("[data-scene]");
   const buttons = story.locator("button[lang=kn]");
   const hint = story.getByRole("status");
+  await page.clock.fastForward(1100);
   await expect(buttons).toHaveCount(3);
   expect(await story.evaluate((s) => s.getAnimations({ subtree: true }).length)).toBe(0);
   await page.keyboard.press("Tab");
@@ -128,11 +132,13 @@ test("offers temporary help, respects control focus and supports going back", as
   await expect(hint).toHaveText("ja");
   if (process.env.SAVE_REVIEW) await page.screenshot({ path: "test-results/hint-" + page.viewportSize()!.width + ".png" });
   await expect(story).toHaveAttribute("data-scene", "1");
+  await page.clock.fastForward(2000);
   await expect(hint).toHaveCount(0, { timeout: 3000 });
   await page.keyboard.press("Space");
   await expect(hint).toHaveText("ja");
   await page.keyboard.press("ArrowRight");
   await expect(story).toHaveAttribute("data-scene", "2");
+  await page.clock.fastForward(1100);
   await expect(buttons).toHaveCount(7);
   await buttons.nth(0).tap();
   await expect(hint).toHaveText("Ja");
@@ -140,6 +146,7 @@ test("offers temporary help, respects control focus and supports going back", as
   await expect(hint).toHaveText("ya");
   await page.keyboard.press("ArrowLeft");
   await expect(story).toHaveAttribute("data-scene", "1");
+  await page.clock.fastForward(1100);
   await expect(buttons).toHaveCount(3);
   await activate(page, "Keep reading", false);
   await activate(page, "Back", false);
