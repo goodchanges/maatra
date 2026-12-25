@@ -15,6 +15,7 @@ const failure = "We couldn't read your page this time.";
 
 function Result({ text, learned }: { text: string; learned: ReadonlySet<string> }) {
   const { percent, lettersToMost } = pageStats(text, learned);
+  const lines = renderPage(text, learned).split("\n");
   return (
     <>
       <h1 tabIndex={-1}>{percent === 0 ? "This page is waiting for you."
@@ -25,7 +26,11 @@ function Result({ text, learned }: { text: string; learned: ReadonlySet<string> 
           {lettersToMost} more {lettersToMost === 1 ? "letter" : "letters"} would take you to 80%.
         </p>
       )}
-      <p className={styles.text} data-page-text="" lang="kn">{renderPage(text, learned)}</p>
+      <p className={styles.text} data-page-text="" lang="kn">
+        {lines.map((line, index) => (
+          <span key={index}>{line}{index < lines.length - 1 && "\n"}</span>
+        ))}
+      </p>
       <div className={common.actions}>
         <Link className={common.primary} href={learned.size ? "/books" : "/"}>Learn more letters</Link>
         <button className={common.quiet} onClick={savedPage.clear}>Remove this page</button>

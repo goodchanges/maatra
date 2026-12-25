@@ -280,6 +280,46 @@ test("announces all three problems and keeps both actions usable", async ({ page
   expect(await page.evaluate(() => localStorage.getItem("maatra:page"))).toBeNull();
 });
 
+test("wrapped lines hang by 1.2em at 320 px and copying keeps the printed breaks", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await learned(page, data.letters.twenty);
+  const text = data.cases[0].blocks.slice(3, 5).map(block => block.text).join("\n\n");
+  await page.addInitScript(text => localStorage.setItem("maatra:page", text), text);
+  await page.goto("/page");
+  await display(page, text, data.letters.twenty);
+  const result = pageText(page);
+  const copy = await result.evaluate(element => {
+    const selection = window.getSelection()!;
+    selection.selectAllChildren(element);
+    const text = selection.toString();
+    selection.removeAllRanges();
+    return text;
+  });
+  expect(copy).toBe(render(tokenize(text), new Set(data.letters.twenty)));
+
+  const lines = result.locator(":scope > *");
+  expect(await lines.count()).toBe(text.split("\n").length);
+  const { indent, next, gap } = await result.evaluate(element => {
+    const [first, second] = element.children;
+    const style = getComputedStyle(first);
+    const height = parseFloat(style.lineHeight);
+    const range = document.createRange();
+    range.selectNodeContents(first);
+    const rects = [...range.getClientRects()];
+    const wrap = rects.find(rect => rect.top > rects[0].top + height / 2)!;
+    range.selectNodeContents(second);
+    const blank = [...element.children].find(line => !line.textContent?.trim())!;
+    return {
+      indent: (wrap.left - rects[0].left) / parseFloat(style.fontSize),
+      next: range.getClientRects()[0].left - rects[0].left,
+      gap: blank.getBoundingClientRect().height / height,
+    };
+  });
+  expect(indent).toBeCloseTo(1.2, 1);
+  expect(next).toBeCloseTo(0, 1);
+  expect(gap).toBeCloseTo(1, 1);
+});
+
 test("with storage blocked, text is literal and readable at 320 px without knowing any shapes", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.addInitScript(() => {

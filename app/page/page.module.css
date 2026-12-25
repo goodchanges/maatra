@@ -25,6 +25,16 @@
   line-height: 1.65;
 }
 
+/* Keep each printed newline in the selection, including blank lines between paragraphs. */
+.text > span {
+  display: inline-block;
+  vertical-align: top;
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline-start: 1.2em;
+  text-indent: -1.2em;
+}
+
 .page button:disabled { cursor: wait; opacity: .65; }
 .message:empty { margin: 0; }
 .note {
