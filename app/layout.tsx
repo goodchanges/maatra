@@ -15,8 +15,30 @@ const controls = Anek_Kannada({
   variable: "--controls",
 });
 
+const title = "Maatra: read the language you already speak";
+const description = "A book reader for people who speak Kannada but can't read it. Kannada letters take over from English ones, one at a time.";
+const image = {
+  url: "/preview.png",
+  alt: "A yellow railway station board with a name in Kannada and an empty strip below it.",
+};
+
 export const metadata: Metadata = {
-  title: "Maatra: read the language you already speak",
+  metadataBase: new URL("https://maatra-wheat.vercel.app"),
+  title,
+  description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    title,
+    description,
+    images: [{ ...image, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [image],
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

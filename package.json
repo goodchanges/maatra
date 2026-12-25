@@ -13,7 +13,8 @@
     "fetch-text": "node scripts/fetch-text.ts",
     "coverage": "node scripts/coverage.ts",
     "test:e2e": "npm run build && playwright test",
-    "check:sarvam": "node --env-file-if-exists=.env.local scripts/check-sarvam.ts"
+    "check:sarvam": "node --env-file-if-exists=.env.local scripts/check-sarvam.ts",
+    "preview:generate": "npm run build && node scripts/capture-preview.ts"
   },
   "dependencies": {
     "next": "^16.5.3",
