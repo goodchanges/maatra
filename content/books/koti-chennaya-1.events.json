@@ -1,0 +1,129 @@
+{
+  "parts": [
+    {
+      "part": 1,
+      "pages": [
+        1,
+        8
+      ],
+      "summary": "A chief called the Ballala goes hunting. A thorn pierces his foot, he passes out, and his men carry him to Bommayya's house.",
+      "events": [
+        {
+          "id": "hunt",
+          "text": "The Ballala went hunting.",
+          "page": 5
+        },
+        {
+          "id": "thorn",
+          "text": "A thorn went into his foot.",
+          "page": 6
+        },
+        {
+          "id": "faint",
+          "text": "He passed out.",
+          "page": 7
+        },
+        {
+          "id": "carried",
+          "text": "His men carried him to Bommayya's house.",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "pages": [
+        9,
+        16
+      ],
+      "summary": "Healers cannot cure the Ballala and he grows thin. A visitor says Deyi, a pregnant widow, knows the medicine. The Ballala sends his palanquin for her.",
+      "events": [
+        {
+          "id": "healers",
+          "text": "The healers could not cure him.",
+          "page": 10
+        },
+        {
+          "id": "thin",
+          "text": "He could not sleep or eat.",
+          "page": 11
+        },
+        {
+          "id": "deyi",
+          "text": "A visitor said that Deyi knew the medicine.",
+          "page": 14
+        },
+        {
+          "id": "pregnant",
+          "text": "Deyi was pregnant and had lost her husband.",
+          "page": 15
+        },
+        {
+          "id": "palanquin",
+          "text": "The Ballala sent his palanquin for Deyi.",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "pages": [
+        17,
+        23
+      ],
+      "summary": "Deyi gathers herbs in the hills and comes to the Ballala's bedside. He begs her to save his life and promises gifts and honour.",
+      "events": [
+        {
+          "id": "herbs",
+          "text": "Deyi gathered leaves and medicine.",
+          "page": 18
+        },
+        {
+          "id": "bedside",
+          "text": "She sat down beside his bed.",
+          "page": 21
+        },
+        {
+          "id": "begged",
+          "text": "The Ballala begged her to save his life.",
+          "page": 22
+        },
+        {
+          "id": "gifts",
+          "text": "He promised her gifts.",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "pages": [
+        24,
+        29
+      ],
+      "summary": "Deyi replaces the old medicine with hers. The Ballala slowly recovers. Everyone respects Deyi, and the minister Mallaya is jealous.",
+      "events": [
+        {
+          "id": "applied",
+          "text": "Deyi treated him with her own medicine.",
+          "page": 24
+        },
+        {
+          "id": "well",
+          "text": "He got well again.",
+          "page": 27
+        },
+        {
+          "id": "respect",
+          "text": "People respected Deyi more.",
+          "page": 28
+        },
+        {
+          "id": "jealous",
+          "text": "The minister Mallaya was jealous.",
+          "page": 29
+        }
+      ]
+    }
+  ]
+}

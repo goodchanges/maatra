@@ -5,6 +5,7 @@ import { newLetters } from "./letters";
 import { coverage } from "./order";
 import { makePages, syllables, type Kind } from "./pages";
 import { scenes } from "./proof";
+import storyEvents from "../content/books/koti-chennaya-1.events.json";
 
 const read = (id: string) => readFileSync("content/books/" + id + ".txt", "utf8").trim().normalize("NFC");
 const poem = read("haavina-haadu");
@@ -13,6 +14,18 @@ const proof = scenes.map((s) => s.shape);
 const native = (page: Token[]) => page.map((t) => t.type === "syllable" ? t.syllable.native : t.text).join("");
 
 describe("book pages", () => {
+  it("keeps the retelling events within their parts of the 29-page opening", () => {
+    // Check every event's page number again if the story's pagination ever changes.
+    expect(makePages(story, "story")).toHaveLength(29);
+    expect(storyEvents.parts.map((part) => part.pages)).toEqual([[1, 8], [9, 16], [17, 23], [24, 29]]);
+    for (const { pages: [start, end], events } of storyEvents.parts) {
+      for (const event of events) {
+        expect(event.page).toBeGreaterThanOrEqual(start);
+        expect(event.page).toBeLessThanOrEqual(end);
+      }
+    }
+  });
+
   it("keeps all four verses with their original line breaks", () => {
     const pages = makePages(poem, "poem");
     expect(pages).toHaveLength(4);

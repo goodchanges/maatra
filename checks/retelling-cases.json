@@ -1,0 +1,368 @@
+[
+  {
+    "part": 1,
+    "text": "So the chief went out to hunt and was running after a wild pig when a thorn stabbed his foot. He blacked out, and his men took him on a stretcher to Bommayya's place.",
+    "mentions": [
+      "hunt",
+      "thorn",
+      "faint",
+      "carried"
+    ]
+  },
+  {
+    "part": 1,
+    "text": "Raja shikar pe gaya tha, jungle mein suar ke peeche bhaag raha tha, phir pair mein kaanta chubh gaya.",
+    "mentions": [
+      "hunt",
+      "thorn"
+    ]
+  },
+  {
+    "part": 1,
+    "text": "He went fishing in a river and a snake bit his hand. Then he walked home by himself.",
+    "mentions": []
+  },
+  {
+    "part": 1,
+    "text": "I honestly don't remember much. Something about a king?",
+    "mentions": []
+  },
+  {
+    "part": 1,
+    "text": "His servants made a stretcher from poles and brought him to Bommayya.",
+    "mentions": [
+      "carried"
+    ]
+  },
+  {
+    "part": 2,
+    "text": "Sab vaidya aaye, mantra dawai sab kiya par woh aur bimar hota gaya. Na khaana na neend, ekdum patla ho gaya. Phir kisi ne bola Deyi ko dawai aati hai, lekin woh pregnant hai aur uska pati abhi mara hai. Phir bhi usne palki bhej di.",
+    "mentions": [
+      "healers",
+      "thin",
+      "deyi",
+      "pregnant",
+      "palanquin"
+    ]
+  },
+  {
+    "part": 2,
+    "text": "No doctor could cure him. Then someone told him about a woman named Deyi who knew the cure, so he sent people to fetch her in his palanquin.",
+    "mentions": [
+      "healers",
+      "deyi",
+      "palanquin"
+    ]
+  },
+  {
+    "part": 2,
+    "text": "The first doctor cured him in one day and they had a feast.",
+    "mentions": []
+  },
+  {
+    "part": 2,
+    "text": "Deyi was expecting a baby and she was a widow.",
+    "mentions": [
+      "pregnant"
+    ]
+  },
+  {
+    "part": 3,
+    "text": "Deyi went up the hills and collected herbs. She came in the palanquin, sat next to his bed, and he pleaded with her to save him. He said he'd give her presents and honour like nobody had before.",
+    "mentions": [
+      "herbs",
+      "bedside",
+      "begged",
+      "gifts"
+    ]
+  },
+  {
+    "part": 3,
+    "text": "Deyi pahaad pe jaake patte aur jadi booti laayi, phir uske paas aake baith gayi.",
+    "mentions": [
+      "herbs",
+      "bedside"
+    ]
+  },
+  {
+    "part": 3,
+    "text": "Deyi refused to come and threw the palanquin men out of her house.",
+    "mentions": []
+  },
+  {
+    "part": 3,
+    "text": "He was crying and asking her to please save his life.",
+    "mentions": [
+      "begged"
+    ]
+  },
+  {
+    "part": 4,
+    "text": "She cleaned off the other healer's paste and applied her own. Slowly the pain went down from his chest to his foot and he recovered. Everybody respected her after that, but the minister Mallaya got jealous.",
+    "mentions": [
+      "applied",
+      "well",
+      "respect",
+      "jealous"
+    ]
+  },
+  {
+    "part": 4,
+    "text": "Deyi ne apni dawai lagayi aur woh dheere dheere theek ho gaya.",
+    "mentions": [
+      "applied",
+      "well"
+    ]
+  },
+  {
+    "part": 4,
+    "text": "The medicine didn't work, the chief died and Deyi ran away.",
+    "mentions": []
+  },
+  {
+    "part": 4,
+    "text": "The minister didn't like that she was getting so much respect.",
+    "mentions": [
+      "respect",
+      "jealous"
+    ]
+  },
+  {
+    "part": 1,
+    "text": "Ondu dina avru hunting hogidru, kaalige mullu chuchchi biddu bittru, aamele aalugalu avrannu hotkondu hodru.",
+    "mentions": [
+      "hunt",
+      "thorn",
+      "carried"
+    ]
+  },
+  {
+    "part": 1,
+    "text": "The king got hurt in the forest while hunting and fainted.",
+    "mentions": [
+      "hunt",
+      "faint"
+    ]
+  },
+  {
+    "part": 1,
+    "text": "A tiger attacked the village and the king ran away on his horse.",
+    "mentions": []
+  },
+  {
+    "part": 1,
+    "text": "thorn in the foot",
+    "mentions": [
+      "thorn"
+    ]
+  },
+  {
+    "part": 2,
+    "text": "Medicines failed, he became skinny, someone suggested Deyi, a pregnant widow, and he sent his bearers with a palanquin.",
+    "mentions": [
+      "healers",
+      "thin",
+      "deyi",
+      "pregnant",
+      "palanquin"
+    ]
+  },
+  {
+    "part": 2,
+    "text": "Kisi ki dawai kaam nahi aayi. Ek aadmi bola ki Deyi ilaaj kar sakti hai.",
+    "mentions": [
+      "healers",
+      "deyi"
+    ]
+  },
+  {
+    "part": 2,
+    "text": "Deyi was a young girl who lived with her husband in a big city.",
+    "mentions": []
+  },
+  {
+    "part": 2,
+    "text": "The king couldn't sleep at all because of the pain.",
+    "mentions": [
+      "thin"
+    ]
+  },
+  {
+    "part": 3,
+    "text": "She picked herbs from the hills, came to him, he begged for his life and promised a big reward.",
+    "mentions": [
+      "herbs",
+      "bedside",
+      "begged",
+      "gifts"
+    ]
+  },
+  {
+    "part": 3,
+    "text": "Raja ne kaha meri jaan bacha lo, main tumhe bahut saare tohfe dunga.",
+    "mentions": [
+      "begged",
+      "gifts"
+    ]
+  },
+  {
+    "part": 3,
+    "text": "The king threatened to punish her if she failed.",
+    "mentions": []
+  },
+  {
+    "part": 3,
+    "text": "She sat down next to him, a bit shy.",
+    "mentions": [
+      "bedside"
+    ]
+  },
+  {
+    "part": 4,
+    "text": "Her medicine worked, he got better, people admired her, and Mallaya was envious.",
+    "mentions": [
+      "applied",
+      "well",
+      "respect",
+      "jealous"
+    ]
+  },
+  {
+    "part": 4,
+    "text": "Usne purani dawai dho ke apni dawai lagayi. Raja theek ho gaya. Mantri ko jalan hui.",
+    "mentions": [
+      "applied",
+      "well",
+      "jealous"
+    ]
+  },
+  {
+    "part": 4,
+    "text": "The minister thanked Deyi and gave her his house.",
+    "mentions": []
+  },
+  {
+    "part": 4,
+    "text": "After that everyone in the palace looked up to her.",
+    "mentions": [
+      "respect"
+    ]
+  },
+  {
+    "part": 1,
+    "text": "Woh shikar karne jungle gaya tha. Kaanta laga, behosh ho gaya, aur log usko Bommayya ke ghar le gaye.",
+    "mentions": [
+      "hunt",
+      "thorn",
+      "faint",
+      "carried"
+    ]
+  },
+  {
+    "part": 1,
+    "text": "He was hunting and hurt his foot on a thorn.",
+    "mentions": [
+      "hunt",
+      "thorn"
+    ]
+  },
+  {
+    "part": 1,
+    "text": "He got married to Deyi in the forest.",
+    "mentions": []
+  },
+  {
+    "part": 1,
+    "text": "fell uncoscious.. servents took him to bomayya",
+    "mentions": [
+      "faint",
+      "carried"
+    ]
+  },
+  {
+    "part": 2,
+    "text": "None of the treatments worked. He was in so much pain that he could not eat or sleep.",
+    "mentions": [
+      "healers",
+      "thin"
+    ]
+  },
+  {
+    "part": 2,
+    "text": "Deyi ka pati mar chuka tha aur woh maa banne wali thi. Raja ne usko bulane ke liye palki bheji.",
+    "mentions": [
+      "pregnant",
+      "palanquin"
+    ]
+  },
+  {
+    "part": 2,
+    "text": "The healers cured him and he went hunting again.",
+    "mentions": []
+  },
+  {
+    "part": 2,
+    "text": "Some visitor said there is a lady who knows the right medicine.",
+    "mentions": [
+      "deyi"
+    ]
+  },
+  {
+    "part": 3,
+    "text": "Deyi collected medicinal plants. He asked her to save him and said he would reward her.",
+    "mentions": [
+      "herbs",
+      "begged",
+      "gifts"
+    ]
+  },
+  {
+    "part": 3,
+    "text": "Woh aayi aur uske bistar ke paas baith gayi.",
+    "mentions": [
+      "bedside"
+    ]
+  },
+  {
+    "part": 3,
+    "text": "Her brother came instead of her.",
+    "mentions": []
+  },
+  {
+    "part": 3,
+    "text": "Deyi soppu thandlu, avna hattira kootkondlu. Nanna jeeva ulisu antha avanu kelida.",
+    "mentions": [
+      "herbs",
+      "bedside",
+      "begged"
+    ]
+  },
+  {
+    "part": 4,
+    "text": "She put her medicine on the wound and he recovered.",
+    "mentions": [
+      "applied",
+      "well"
+    ]
+  },
+  {
+    "part": 4,
+    "text": "Sab log Deyi ki izzat karne lage, par ek mantri jalne laga.",
+    "mentions": [
+      "respect",
+      "jealous"
+    ]
+  },
+  {
+    "part": 4,
+    "text": "He gave the minister a big reward and forgot about Deyi.",
+    "mentions": []
+  },
+  {
+    "part": 4,
+    "text": "He was completely healthy again.",
+    "mentions": [
+      "well"
+    ]
+  }
+]

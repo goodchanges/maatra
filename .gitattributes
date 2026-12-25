@@ -1,1 +1,5 @@
 * text=auto eol=lf
+
+# Keep the two supplied retelling fixtures byte-for-byte, including their CRLF.
+content/books/koti-chennaya-1.events.json -text whitespace=cr-at-eol
+checks/retelling-cases.json -text whitespace=cr-at-eol
