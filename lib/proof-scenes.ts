@@ -1,11 +1,15 @@
 import type { Syllable, Token } from "./akshara";
 
-type Story = { words: Record<string, string>; scenes: { text: string; shape: string }[] };
+type Story = {
+  words: Record<string, string>;
+  scenes: { text: string; shape: string }[];
+  practice: string;
+};
 type SplitWord = (word: string) => Pick<Syllable, "native" | "shapes">[];
 
 export function makeScenes(story: Story, split: SplitWord) {
   const words = new Map(Object.entries(story.words));
-  return story.scenes.map(({ shape, text }) => {
+  function parse(text: string) {
     const tokens: Token[] = [];
     let start = 0;
     for (const match of text.matchAll(/\{([^}]+)\}/g)) {
@@ -23,6 +27,11 @@ export function makeScenes(story: Story, split: SplitWord) {
       start = match.index + marker.length;
     }
     if (start < text.length) tokens.push({ type: "other", text: text.slice(start) });
-    return { shape, tokens };
-  });
+    return tokens;
+  }
+
+  return {
+    scenes: story.scenes.map(({ shape, text }) => ({ shape, tokens: parse(text) })),
+    practice: parse(story.practice),
+  };
 }

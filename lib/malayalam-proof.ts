@@ -18,5 +18,5 @@ export function splitMalayalam(word: string) {
   return units;
 }
 
-export const scenes = makeScenes(proof, splitMalayalam);
+export const { scenes, practice } = makeScenes(proof, splitMalayalam);
 export const places = proof.places;

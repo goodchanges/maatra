@@ -4,7 +4,7 @@ import { readablePercent } from "./order";
 import { syllables } from "./pages";
 import { makeScenes } from "./proof-scenes";
 
-export const scenes = makeScenes(proof, word => tokenize(word).map(token => {
+export const { scenes, practice } = makeScenes(proof, word => tokenize(word).map(token => {
   if (token.type !== "syllable") throw new Error("Invalid story syllable in " + word);
   return token.syllable;
 }));
