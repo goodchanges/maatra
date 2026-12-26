@@ -45,3 +45,12 @@ We kept the transcription’s paragraph breaks and its spaces between whole word
 Run `npm run build:books` to rebuild both extracts in `content/books/`. The script fetches the pinned poem revision and takes the opening of the story from the local `koti-chennaya.txt`. The excerpt ends in the tenth paragraph at the first `ಎಂಬವನು ಒಬ್ಬನಾಗಿದ್ದನು.` and contains 479 words. A standalone hyphen remains in the source text and is excluded from the word count.
 
 A fluent Kannada reader has not yet checked either extract for Maatra.
+
+# Malayalam proof
+
+The four boards in the [Malayalam proof](../proof.ml.json) use the Malayalam names from Wikidata and Malayalam Wikipedia.
+
+- [Vijayanagara](https://www.wikidata.org/wiki/Q1611788) — വിജയനഗര
+- [Rajagiri](https://www.wikidata.org/wiki/Q101139393) — രാജഗിരി
+- [Java](https://www.wikidata.org/wiki/Q3757) — ജാവ (the board omits the island qualifier)
+- [Miami](https://ml.wikipedia.org/wiki/മയാമി) — മയാമി

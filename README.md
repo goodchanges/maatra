@@ -14,6 +14,8 @@ We built Maatra for the **Read More Books** track of the Sarvam Year-End Hackath
 
 ## Try it in this order
 
+If you already read Kannada, [try the two-minute proof in Malayalam](https://maatra-wheat.vercel.app/malayalam).
+
 1. **The two-minute proof.** Meet nine letters. Then read four real place names on station boards.
 2. **The snake song.** Read the poem. Tap any word to hear it.
 3. **A page with no English letters.** Read the lines aloud. Words the app hears turn yellow.
@@ -61,6 +63,7 @@ An AI wrote the test retellings. Bulbul supplied the voices.
 - We haven't measured any beginner's reading yet.
 - No real reader's voice is in these results.
 - No fluent Kannada reader has checked the texts yet.
+- No fluent Malayalam reader has checked the Malayalam proof yet.
 - We haven't tested a real phone photo yet.
 
 ## Run it yourself
