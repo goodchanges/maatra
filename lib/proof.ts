@@ -1,5 +1,7 @@
 import proof from "../content/proof.kn.json";
 import { tokenize, type Token } from "./akshara";
+import { readablePercent } from "./order";
+import { syllables } from "./pages";
 
 const words = new Map(Object.entries(proof.words));
 
@@ -31,3 +33,9 @@ export const scenes = proof.scenes.map(({ shape, text }) => ({
 }));
 
 export const places = proof.places;
+
+const proofShapes = new Set(scenes.map(scene => scene.shape));
+
+export function proofPagePercent(text: string) {
+  return readablePercent(syllables(tokenize(text)), proofShapes);
+}

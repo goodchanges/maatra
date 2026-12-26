@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useProgress } from "../../components/useProgress";
 import { savedPage, useSavedPage } from "../../components/useSavedPage";
 import { pageStats, renderPage } from "../../lib/page-reader";
+import { proofPagePercent } from "../../lib/proof";
 import common from "../page.module.css";
 import reader from "../read/[book]/reader.module.css";
 import { preparePhoto } from "./photo";
@@ -15,6 +16,7 @@ const failure = "We couldn't read your page this time.";
 
 function Result({ text, learned }: { text: string; learned: ReadonlySet<string> }) {
   const { percent, lettersToMost } = pageStats(text, learned);
+  const preview = learned.size === 0 ? proofPagePercent(text) : 0;
   const lines = renderPage(text, learned).split("\n");
   return (
     <>
@@ -23,7 +25,9 @@ function Result({ text, learned }: { text: string; learned: ReadonlySet<string> 
         : `You can already read ${percent}% of this page.`}</h1>
       {percent < 80 && (
         <p className={styles.intro}>
-          {lettersToMost} more {lettersToMost === 1 ? "letter" : "letters"} would take you to 80%.
+          {preview > 0
+            ? `Your first nine letters would let you read ${preview}% of it. They take about two minutes.`
+            : `${lettersToMost} more ${lettersToMost === 1 ? "letter" : "letters"} would take you to 80%.`}
         </p>
       )}
       <p className={styles.text} data-page-text="" lang="kn">
@@ -32,7 +36,9 @@ function Result({ text, learned }: { text: string; learned: ReadonlySet<string> 
         ))}
       </p>
       <div className={common.actions}>
-        <Link className={common.primary} href={learned.size ? "/books" : "/"}>Learn more letters</Link>
+        <Link className={common.primary} href={learned.size ? "/books" : "/"}>
+          {preview > 0 ? "Learn nine letters" : "Learn more letters"}
+        </Link>
         <button className={common.quiet} onClick={savedPage.clear}>Remove this page</button>
       </div>
       <p className={styles.note}>Read by Sarvam&apos;s Document AI. It may have small mistakes.</p>

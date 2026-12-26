@@ -347,7 +347,7 @@ test("with storage blocked, text is literal and readable at 320 px without knowi
   await display(page, text, []);
   await expect(pageText(page).locator("img")).toHaveCount(0);
   expect(await pageText(page).innerText()).not.toMatch(/[\u0c80-\u0cff]/u);
-  await expect(link(page, "Learn more letters")).toHaveAttribute("href", "/");
+  await expect(link(page, "Learn nine letters")).toHaveAttribute("href", "/");
   await link(page, "Books").tap();
   await link(page, "Your page: you can read 0% of it").tap();
   await expect(heading(page, "This page is waiting for you.")).toBeFocused();
