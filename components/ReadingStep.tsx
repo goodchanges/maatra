@@ -4,9 +4,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import type { Token } from "../lib/akshara";
 import styles from "../app/page.module.css";
 import MorphText, { type Playback } from "./MorphText";
-import { progress } from "./useProgress";
 
 type Props = {
+  lang?: "kn" | "ml";
   playback?: Playback;
   scene?: number;
   page?: number;
@@ -28,10 +28,10 @@ function runningChanges(section: HTMLElement | null) {
     .filter((a) => a.pending || a.playState === "running") ?? [];
 }
 
-// Mount a fresh step for each scene or book page. The proof can replay its
-// own sequence while the same changes also enter the reader's shared set.
+// Each scene or book page has its own reveal. Only Kannada screens supply
+// onLearn to keep completed changes in the reader's shared set.
 export default function ReadingStep({
-  scene, page, label, focus, tokens, learned, introducing, onLearn = progress.learn,
+  lang, scene, page, label, focus, tokens, learned, introducing, onLearn,
   next, back, header, extraAction, footer, playback,
 }: Props) {
   const section = useRef<HTMLElement>(null);
@@ -49,7 +49,7 @@ export default function ReadingStep({
   }, [revealed]);
 
   useLayoutEffect(() => {
-    if (!revealed || !introducing.length) return;
+    if (!onLearn || !revealed || !introducing.length) return;
     const changes = runningChanges(section.current);
     if (!changes.length) {
       onLearn(introducing);
@@ -95,7 +95,7 @@ export default function ReadingStep({
   return (
     <section ref={section} tabIndex={-1} data-scene={scene} data-page={page} aria-label={label}>
       {header}
-      <MorphText playback={playback} tokens={tokens} learned={known} introducing={introducing} />
+      <MorphText lang={lang} playback={playback} tokens={tokens} learned={known} introducing={introducing} />
       <div className={styles.actions}>
         <button className={styles.primary} onClick={advance}>Keep reading</button>
         {back && <button className={styles.quiet} onClick={back}>Back</button>}

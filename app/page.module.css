@@ -105,6 +105,9 @@
   margin-inline: auto;
 }
 
+.finish .intro { margin-bottom: 0; }
+.finish .intro + .actions { margin-top: 20px; }
+
 .station {
   container-type: inline-size;
   position: relative;

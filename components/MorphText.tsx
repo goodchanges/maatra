@@ -11,13 +11,15 @@ export type Playback = {
 };
 
 type Props = {
+  lang?: "kn" | "ml";
   playback?: Playback;
   tokens: Token[];
   learned: ReadonlySet<string>;
   introducing: string[];
 };
 
-function Letter({ syllable, fresh, hinted, onHint }: {
+function Letter({ lang, syllable, fresh, hinted, onHint }: {
+  lang: string;
   syllable: Syllable;
   fresh: boolean;
   hinted: boolean;
@@ -41,7 +43,7 @@ function Letter({ syllable, fresh, hinted, onHint }: {
   return (
     <span ref={unit} className={styles.unit} data-native={syllable.native} data-fresh={fresh || undefined}>
       {fresh && <span aria-hidden ref={outgoing} className={styles.outgoing} data-roman={syllable.roman} />}
-      <button type="button" lang="kn" onClick={onHint} className={styles.letter}>
+      <button type="button" lang={lang} onClick={onHint} className={styles.letter}>
         <span>{syllable.native}</span>
       </button>
       {hinted && <span role="status" className={styles.hint}>{syllable.roman}</span>}
@@ -85,7 +87,7 @@ function useLineBreaks(tokens: Token[]) {
   return paragraph;
 }
 
-export default function MorphText({ tokens, learned, introducing, playback }: Props) {
+export default function MorphText({ lang = "kn", tokens, learned, introducing, playback }: Props) {
   const paragraph = useLineBreaks(tokens);
   const [hint, setHint] = useState<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -131,7 +133,7 @@ export default function MorphText({ tokens, learned, introducing, playback }: Pr
                   if (!isReadable(part, learned)) return part.roman;
                   const id = index + "-" + i;
                   return (
-                    <Letter key={id} syllable={part} fresh={!isReadable(part, before)}
+                    <Letter key={id} lang={lang} syllable={part} fresh={!isReadable(part, before)}
                       hinted={hint === id} onHint={() => { showHint(id); play(); }} />
                   );
                 })}
