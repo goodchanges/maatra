@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import ReadingStep from "../components/ReadingStep";
 import { useProgress } from "../components/useProgress";
-import { places, scenes } from "../lib/proof";
+import { useSavedPage } from "../components/useSavedPage";
+import { places, proofPagePercent, scenes } from "../lib/proof";
 import styles from "./page.module.css";
 
 function Board({ place, revealed }: { place: (typeof places)[number]; revealed: boolean }) {
@@ -24,6 +25,19 @@ function result(count: number) {
   if (count === 0) return "You read 0 of 4 place names this time. Take another look at them together.";
   const score = count === 4 ? "all 4" : count + " of 4";
   return "You just read " + score + " place names in a script you couldn't read when you opened this page.";
+}
+
+function SavedPageLink() {
+  const text = useSavedPage();
+  const progress = useProgress();
+  if (!text || !progress) return null;
+
+  const percent = proofPagePercent(text, new Set(progress.learned));
+  return (
+    <Link className={styles.quiet} prefetch={false} href="/page">
+      See your page: you can now read {percent}% of it
+    </Link>
+  );
 }
 
 function Stations({ restart }: { restart: () => void }) {
@@ -62,6 +76,7 @@ function Stations({ restart }: { restart: () => void }) {
         </div>
         <div className={styles.actions}>
           <Link className={styles.primary} prefetch={false} href="/books">Read a Kannada book</Link>
+          <SavedPageLink />
           <button className={styles.quiet} onClick={restart}>Start again</button>
         </div>
       </section>

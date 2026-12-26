@@ -36,6 +36,6 @@ export const places = proof.places;
 
 const proofShapes = new Set(scenes.map(scene => scene.shape));
 
-export function proofPagePercent(text: string) {
-  return readablePercent(syllables(tokenize(text)), proofShapes);
+export function proofPagePercent(text: string, learned: ReadonlySet<string> = proofShapes) {
+  return readablePercent(syllables(tokenize(text)), learned);
 }
