@@ -1,3 +1,4 @@
+import { continuePastPractice } from "./practice";
 import { expect, test, type Page } from "@playwright/test";
 import proof from "../content/proof.ml.json" with { type: "json" };
 import kannada from "../content/proof.kn.json" with { type: "json" };
@@ -160,6 +161,7 @@ for (const mode of ["touch", "keyboard", "320 px"]) {
       else await button(page, "Keep reading").tap();
     }
 
+    await continuePastPractice(page, keyboard);
     const boards = page.locator("[data-board]");
     await expect(page.getByRole("heading")).toHaveText("These are real places. What does this one say?");
     for (const [index, place] of proof.places.entries()) {

@@ -1,3 +1,4 @@
+import { continuePastPractice } from "./practice";
 import { expect, test, type Page } from "@playwright/test";
 import proof from "../content/proof.kn.json" with { type: "json" };
 
@@ -92,6 +93,7 @@ async function openBoards(page: Page) {
     await expect(scene(page).getByRole("listitem")).toHaveCount(i + 1);
     await button(page, "Keep reading").tap();
   }
+  await continuePastPractice(page);
   await expect(button(page, "Check")).toBeVisible();
   await page.clock.fastForward(501);
 }
@@ -144,6 +146,7 @@ test("focus follows navigation, checks, the result and restart without stealing 
     if (i + 1 < proof.scenes.length) {
       await expect(scene(page)).toHaveAttribute("data-scene", String(i + 2));
     } else {
+      await continuePastPractice(page, true);
       await expect(button(page, "Check")).toBeVisible();
     }
     await expectReadingFocus(page);

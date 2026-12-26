@@ -4,7 +4,7 @@ import Link from "next/link";
 import Proof from "../components/Proof";
 import { progress, useProgress } from "../components/useProgress";
 import { useSavedPage } from "../components/useSavedPage";
-import { places, proofPagePercent, scenes } from "../lib/proof";
+import { places, practice, proofPagePercent, scenes } from "../lib/proof";
 import styles from "./page.module.css";
 
 function SavedPageLink() {
@@ -25,7 +25,7 @@ export default function Page() {
   return (
     <main className={styles.reader}>
       {saved && (
-        <Proof lang="kn" scenes={scenes} places={places} returning={saved.learned.length > 0}
+        <Proof lang="kn" scenes={scenes} practice={practice} places={places} returning={saved.learned.length > 0}
           onLearn={progress.learn} savedPageLink={<SavedPageLink />} />
       )}
     </main>

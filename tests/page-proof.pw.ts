@@ -1,3 +1,4 @@
+import { continuePastPractice } from "./practice";
 import { expect, test, type Page } from "@playwright/test";
 import data from "../checks/page-cases.json" with { type: "json" };
 import proof from "../content/proof.kn.json" with { type: "json" };
@@ -65,6 +66,7 @@ async function finishProof(page: Page) {
     await expect(page.getByRole("listitem")).toHaveCount(index + 1);
     await button(page, "Keep reading").tap();
   }
+  await continuePastPractice(page);
   for (const place of proof.places) {
     await expect(page.locator("[data-board] [lang=kn]")).toHaveText(place.native);
     for (const action of ["Check", "I read it"]) {

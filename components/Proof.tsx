@@ -14,6 +14,7 @@ type Boards = {
 };
 type Props = Boards & {
   scenes: { shape: string; tokens: Token[] }[];
+  practice: Token[];
   returning?: boolean;
   onLearn?: (shapes: string[]) => void;
 };
@@ -102,30 +103,46 @@ function Stations({ lang, places, savedPageLink, restart }: Boards & { restart: 
   );
 }
 
-export default function Proof({ scenes, returning = false, onLearn, ...boards }: Props) {
+export default function Proof({ scenes, practice, returning = false, onLearn, ...boards }: Props) {
   const { lang } = boards;
-  const [position, setScene] = useState<number | null>(null);
-  const index = position ?? 0;
+  // Back from practice revisits the last scene with its final letter already visible.
+  const [position, setScene] = useState<number | "review" | null>(null);
+  const index = position === "review" ? scenes.length - 1 : position ?? 0;
+  const practicing = index === scenes.length;
+  const acceptAfter = useRef(0);
   // Keep scene 1 still when its first letter is added to storage.
   const [showBooks] = useState(returning);
 
-  if (index === scenes.length) return <Stations {...boards} restart={() => setScene(0)} />;
-  const { tokens, shape } = scenes[index];
+  useLayoutEffect(() => {
+    if (practicing) acceptAfter.current = performance.now() + 500;
+  }, [practicing]);
+
+  function move(direction: 1 | -1) {
+    if (practicing && performance.now() < acceptAfter.current) return;
+    setScene(practicing && direction === -1 ? "review" : index + direction);
+  }
+
+  if (index > scenes.length) return <Stations {...boards} restart={() => setScene(0)} />;
+  const shape = practicing || position === "review" ? undefined : scenes[index].shape;
+  const learned = scenes.slice(0, shape ? index : scenes.length).map(scene => scene.shape);
   return (
     <ReadingStep
       key={index}
       lang={lang}
       onLearn={onLearn}
-      scene={index + 1}
-      label={`Scene ${index + 1} of ${scenes.length}`}
+      scene={practicing ? undefined : index + 1}
+      label={practicing ? "Practice before the signs" : `Scene ${index + 1} of ${scenes.length}`}
       focus={position !== null}
-      tokens={tokens}
-      learned={scenes.slice(0, index).map((s) => s.shape)}
-      introducing={[shape]}
-      next={() => setScene(index + 1)}
-      back={index > 0 ? () => setScene(index - 1) : undefined}
-      header={index === 0 && (
-        <p className={styles.intro}>Read this out loud in your head. Keep going when the letters change.</p>
+      tokens={practicing ? practice : scenes[index].tokens}
+      learned={learned}
+      introducing={shape ? [shape] : []}
+      next={() => move(1)}
+      back={index > 0 ? () => move(-1) : undefined}
+      header={(practicing || index === 0) && (
+        <p className={styles.intro}>
+          {practicing ? "No new letters this time. Read it once before the signs."
+            : "Read this out loud in your head. Keep going when the letters change."}
+        </p>
       )}
       extraAction={index === 0 && (
         <>

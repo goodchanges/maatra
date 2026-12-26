@@ -1,3 +1,4 @@
+import { continuePastPractice } from "./practice";
 import { expect, test, type Page } from "@playwright/test";
 import proof from "../content/proof.kn.json" with { type: "json" };
 
@@ -85,6 +86,7 @@ for (const input of ["touch", "keyboard"]) {
       else await activate(page, "Keep reading", false);
     }
 
+    await continuePastPractice(page, keyboard);
     await expect(page.getByRole("heading")).toHaveText(
       "These are real places in and around Bengaluru. What does this one say?"
     );
@@ -163,6 +165,7 @@ test("counts each answer and starts a new attempt at zero", async ({ page }) => 
       await expect(page.getByRole("listitem")).toHaveCount(i + 1);
       await activate(page, "Keep reading", false);
     }
+    await continuePastPractice(page);
     for (let i = 0; i < proof.places.length; i++) {
       await activate(page, "Check", false);
       await activate(page, i < count ? "I read it" : "Not quite", false);

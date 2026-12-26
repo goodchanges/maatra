@@ -1,3 +1,4 @@
+import { continuePastPractice } from "./practice";
 import { readFileSync } from "node:fs";
 import { expect, test as base, type Locator, type Page } from "@playwright/test";
 import proof from "../content/proof.kn.json" with { type: "json" };
@@ -99,6 +100,7 @@ async function proofToShelf(page: Page, keyboard: boolean) {
     if (keyboard) await page.keyboard.press("ArrowRight");
     else await keep(page).tap();
   }
+  await continuePastPractice(page, keyboard);
   for (const place of proof.places) {
     await expect(page.locator("[data-board] [lang=kn]")).toHaveText(place.native);
     for (const action of ["Check", "I read it"]) {
