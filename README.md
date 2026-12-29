@@ -2,7 +2,7 @@
 
 A book reader for people who speak Kannada but can't read it.
 
-[Open Maatra](https://maatra-wheat.vercel.app)
+[Open Maatra](https://maatra-wheat.vercel.app) · [Watch the 96-second demo](https://youtu.be/8sbwLxjuDoQ)
 
 ![Kannada letters replace English letters in the name Raja as the story unfolds.](docs/letters.gif)
 
@@ -60,7 +60,7 @@ An AI wrote the test retellings. Bulbul supplied the voices.
 
 **Still open**
 
-- We haven't measured any beginner's reading yet.
+- Only one person's first try is recorded so far. The builder read 2 of the 4 signs on 26 December. We then added a practice scene before the signs, and we haven't measured whether it helps.
 - No real reader's voice is in these results.
 - No fluent Kannada reader has checked the texts yet.
 - No fluent Malayalam reader has checked the Malayalam proof yet.
